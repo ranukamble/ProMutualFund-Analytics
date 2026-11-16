@@ -8,7 +8,16 @@ from services.market_data import (
     get_real_market_mood,
     get_real_market_ticker,
     get_live_news_feed,
-    _news_cache
+    _news_cache,
+)
+from services.realtime_fund import (
+    get_realtime_fund_nav,
+    get_fund_nav_change_pct,
+    get_funds_realtime_ticker,
+    subscribe_fund_realtime,
+    unsubscribe_fund_realtime,
+    broadcast_fund_nav_update,
+    start_fund_nav_scheduler,
 )
 
 market_bp = Blueprint('market', __name__)
@@ -111,3 +120,112 @@ def youtube_search_route():
         return jsonify(search_youtube_videos(q))
     except Exception as e:
         return jsonify({"status": "error", "error": str(e), "results": []}), 500
+
+# ==============================================================================
+# REAL-TIME FUND INTELLIGENCE ROUTES
+# ==============================================================================
+
+@market_bp.route('/api/fund/nav-realtime/<code>', methods=['GET'])
+def fund_nav_realtime(code):
+    """Get real-time NAV for a specific fund."""
+    try:
+        nav_data = get_realtime_fund_nav(code)
+        if nav_data:
+            return jsonify({
+                "success": True,
+                "code": code,
+                "nav": nav_data["nav"],
+                "date": nav_data["date"],
+                "change_pct": nav_data.get("change_pct", 0.0),
+                "source": nav_data.get("source", "api")
+            })
+        return jsonify({"success": False, "error": "No fund data available"}), 404
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+@market_bp.route('/api/funds/ticker', methods=['GET'])
+def funds_realtime_ticker():
+    """Get real-time ticker for multiple funds."""
+    codes = request.args.get('codes', '').split(',')
+    codes = [c.strip() for c in codes if c.strip()]
+    
+    if not codes:
+        return jsonify({"success": False, "error": "No fund codes provided"}), 400
+    
+    try:
+        ticker_data = get_funds_realtime_ticker(codes=codes, include_indices=True)
+        return jsonify({
+            "success": True,
+            "timestamp": ticker_data["timestamp"],
+            "nifty": ticker_data.get("nifty"),
+            "sensex": ticker_data.get("sensex"),
+            "vix": ticker_data.get("vix"),
+            "funds": ticker_data.get("funds", [])
+        })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+@market_bp.route('/api/fund/nav-change/<code>', methods=['GET'])
+def fund_nav_change(code):
+    """Get NAV change percentage for a fund over specified days."""
+    days = request.args.get('days', 1, type=int)
+    
+    try:
+        change_pct, latest_nav, prev_nav = get_fund_nav_change_pct(code, days=days)
+        return jsonify({
+            "success": True,
+            "code": code,
+            "days": days,
+            "change_pct": change_pct,
+            "latest_nav": latest_nav,
+            "prev_nav": prev_nav
+        })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+@market_bp.route('/api/funds/subscribe', methods=['POST'])
+def funds_subscribe():
+    """Subscribe to real-time updates for funds."""
+    data = request.get_json() or {}
+    codes = data.get('codes', [])
+    sid = data.get('sid', '')
+    
+    if not codes:
+        return jsonify({"success": False, "error": "No fund codes provided"}), 400
+    
+    try:
+        results = []
+        for code in codes:
+            result = subscribe_fund_realtime(socketio=None, fund_code=code, sid=sid or None)
+            results.append(result)
+        return jsonify({
+            "success": True,
+            "subscriptions": results
+        })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+@market_bp.route('/api/funds/scheduler/start', methods=['POST'])
+def start_fund_scheduler():
+    """Start the fund NAV background scheduler."""
+    import socketio as socketio_module
+    from flask import request
+    
+    data = request.get_json() or {}
+    fund_codes = data.get('codes', [])
+    interval = data.get('interval', 300)  # seconds
+    
+    if not fund_codes:
+        return jsonify({"success": False, "error": "No fund codes provided"}), 400
+    
+    try:
+        # Note: In production, get socketio from extensions
+        from core.extensions import socketio as app_socketio
+        start_fund_nav_scheduler(app_socketio, fund_codes, interval_seconds=interval)
+        return jsonify({
+            "success": True,
+            "message": f"Fund NAV scheduler started for {len(fund_codes)} codes",
+            "interval_seconds": interval
+        })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500

@@ -12,6 +12,14 @@ from services.market_data import (
     get_real_market_mood
 )
 
+from services.realtime_fund import (
+    subscribe_fund_realtime,
+    unsubscribe_fund_realtime,
+    broadcast_fund_nav_update,
+    start_fund_nav_scheduler,
+    get_realtime_fund_nav,
+    get_funds_realtime_ticker,
+)
 # Active connected WebSocket clients registry
 CONNECTED_CLIENTS = set()
 _streamer_thread = None
@@ -98,13 +106,40 @@ def register_socket_events(app=None):
             join_room(room)
             emit('subscribed', {'room': room, 'code': code})
 
-    @socketio.on('unsubscribe_fund')
-    def handle_unsubscribe_fund(data):
+    @socketio.on('request_fund_nav')
+    def handle_request_fund_nav(data):
         code = (data or {}).get('code')
         if code:
-            room = f"fund_{code}"
-            leave_room(room)
-            emit('unsubscribed', {'room': room, 'code': code})
+            try:
+                nav_data = get_realtime_fund_nav(code)
+                if nav_data:
+                    emit('fund_nav_update', {'data': nav_data, 'code': code})
+                else:
+                    emit('error', {'message': f'No NAV data for fund {code}'})
+            except Exception as e:
+                emit('error', {'message': str(e)})
+
+    @socketio.on('subscribe_fund_realtime')
+    def handle_subscribe_fund_realtime(data):
+        code = (data or {}).get('code')
+        sid = request.sid
+        if code:
+            try:
+                result = subscribe_fund_realtime(socketio, code, sid)
+                emit('subscribed', {'room': result['room'], 'code': result['code']})
+            except Exception as e:
+                emit('error', {'message': str(e)})
+
+    @socketio.on('unsubscribe_fund_realtime')
+    def handle_unsubscribe_fund_realtime(data):
+        code = (data or {}).get('code')
+        sid = request.sid
+        if code:
+            try:
+                result = unsubscribe_fund_realtime(socketio, code, sid)
+                emit('unsubscribed', {'room': result['room'], 'code': result['code']})
+            except Exception as e:
+                emit('error', {'message': str(e)})
 
 
 def _realtime_broadcaster_worker():
@@ -242,6 +277,18 @@ def _realtime_broadcaster_worker():
                     "period": "Domestic 24K Spot"
                 }
             }
+
+            # Every ~20 ticks (~60 seconds), check and broadcast fund NAV updates for subscribed funds
+            if tick_counter % 20 == 0:
+                try:
+                    # Broadcast NAV updates for major funds tracked by the system
+                    major_funds = ['118834', '122639', '119598', '120503']  # Large cap, flexi cap, debt, hybrid
+                    for code in major_funds:
+                        nav_data = get_realtime_fund_nav(code, force_refresh=True)
+                        if nav_data:
+                            broadcast_fund_nav_update(socketio, code, nav_data)
+                except Exception as e:
+                    print(f"[Fund NAV Broadcast Error] {e}")
 
             _last_broadcast_ticker = {
                 "nifty_raw": curr_nifty,
