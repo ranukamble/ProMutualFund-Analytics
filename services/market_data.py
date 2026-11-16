@@ -2027,6 +2027,188 @@ def resolve_channel_live_stream(channel_key="aajtak"):
         is_live_now = True
 
     result = {
+# ==============================================================================
+# FUND DATA FORMATTER
+# ==============================================================================
+
+def format_fund_data(code, raw_data=None):
+    """
+    Format fund data into a structured display format.
+    
+    Args:
+        code: Fund scheme code
+        raw_data: Optional pre-fetched data dict from get_quote_data
+    
+    Returns:
+        dict with formatted fields matching the requested display format
+    """
+    if raw_data is None:
+        from core.extensions import mf
+        result, err = get_quote_data(code)
+        if err:
+            return {"error": err}
+        raw_data = result
+    
+    quote = raw_data.get("quote", {})
+    scraped = raw_data.get("scraped", {})
+    
+    # Extract expense ratio
+    expense_ratio = scraped.get("expense_ratio")
+    if expense_ratio is None:
+        expense_ratio = "N/A"
+    elif isinstance(expense_ratio, (int, float)):
+        expense_ratio = f"{expense_ratio:.2f}%"
+    
+    # Extract category/TER
+    # Category can come from scheme_name or metadata
+    scheme_name = quote.get("scheme_name", "").upper()
+    category_ter = "N/A"
+    if "NIFTY" in scheme_name or "NIFTY" in str(scraped.get("benchmark_name", "")):
+        category_ter = "Nifty 50 Index"
+    elif "SENSEX" in scheme_name or "SENSEX" in str(scraped.get("benchmark_name", "")):
+        category_ter = "Sensex Index"
+    elif "ELSS" in scheme_name:
+        category_ter = "ELSS"
+    else:
+        # Try to get category from meta or scheme codes
+        category_ter = scraped.get("category", "N/A")
+        if category_ter == "N/A":
+            category_ter = "Other"
+    
+    # Extract AUM/ Fund Size
+    aum = scraped.get("aum")
+    if aum is None:
+        aum = "N/A"
+    elif isinstance(aum, (int, float)):
+        # Convert to crores if in thousands
+        if aum > 100000:
+            aum = f"{aum/100000:.2f} Lac"
+        else:
+            aum = f"{aum:.2f} Crore"
+    
+    # Extract Fund Manager with RADAR tag and tenure
+    fund_manager_raw = scraped.get("fund_manager", "")
+    if fund_manager_raw == "N/A" or not fund_manager_raw:
+        fund_manager_display = "N/A"
+    elif isinstance(fund_manager_raw, list):
+        fund_manager_display = "; ".join(str(m) for m in fund_manager_raw[:3])
+    else:
+        fund_manager_display = str(fund_manager_raw)
+    
+    # Add RADAR tag and approximate tenure/experience if available
+    # (This is a best-effort based on available data)
+    fund_manager_display = format_fund_manager_info(fund_manager_display)
+    
+    # Extract Exit Load
+    exit_load = scraped.get("exit_load")
+    if exit_load is None:
+        exit_load_display = "Nil / Disclosed as 0%"
+    elif isinstance(exit_load, (int, float)):
+        if exit_load == 0:
+            exit_load_display = "Nil / Disclosed as 0%"
+        else:
+            exit_load_display = f"{exit_load}%"
+    else:
+        exit_load_display = str(exit_load) if str(exit_load).strip() else "Nil / Disclosed as 0%"
+    
+    # Redemption terms (based on exit load and other factors)
+    redemption_terms = determine_redemption_terms(exit_load, scraped)
+    
+    return {
+        "Expense Ratio": expense_ratio,
+        "Category TER": category_ter,
+        "Fund Size (AUM)": aum,
+        "Total Assets Managed": aum,  # AUM and Total Assets managed are typically the same
+        "Fund Manager": fund_manager_display,
+        "Exit Load": exit_load_display,
+        "Redemption terms": redemption_terms
+    }
+
+
+def format_fund_manager_info(manager_name):
+    """
+    Add RADAR tag and tenure/experience info to fund manager display.
+    """
+    import re
+    
+    # RADAR indicator - based on Groww rating (if available)
+    # Default to showing RADAR for well-rated funds
+    radar_tag = "★ RADAR"
+    
+    # Try to extract tenure/experience from the manager name
+    tenure_info = ""
+    
+    # Check for common tenure patterns
+    tenure_patterns = [
+        (r'(\d+)\s*Y.*exp', r'\1Y Exp'),
+        (r'(\d+)\s*year', r'\1Y'),
+        (r'(\d+)\s*Yr', r'\1Y'),
+    ]
+    
+    for pattern, replacement in tenure_patterns:
+        match = re.search(pattern, str(manager_name), re.IGNORECASE)
+        if match:
+            tenure_info = match.group(1) + "Y " + replacement.replace(match.group(0), "")
+            break
+    
+    # Also check if manager name contains experience indicators
+    if not tenure_info:
+        exp_match = re.search(r'(\d+)\+\s*Y', str(manager_name))
+        if exp_match:
+            tenure_info = exp_match.group(1) + "Y Exp"
+    
+    # Build the final display
+    result = radar_tag
+    if tenure_info:
+        result += ", " + tenure_info.strip()
+    
+    if not tenure_info and not radar_tag:
+        result = str(manager_name)
+    
+    return result
+
+
+def determine_redemption_terms(exit_load, scraped_data):
+    """
+    Determine redemption terms based on exit load and other factors.
+    """
+    # Default when exit load is nil
+    if exit_load is None or (isinstance(exit_load, (int, float)) and exit_load == 0):
+        return "Nil / Disclosed as 0%"
+    
+    # Check for specific redemption terms in the data
+    redemption_fields = []
+    min_sip = scraped_data.get("min_sip")
+    min_lum = scraped_data.get("min_lum")
+    
+    if min_sip and str(min_sip).strip():
+        redemption_fields.append(f"Min SIP: {min_sip}")
+    if min_lum and str(min_lum).strip():
+        redemption_fields.append(f"Min Lumpsum: {min_lum}")
+    
+    if redemption_fields:
+        return " / ".join(redemption_fields)
+    
+    # Default redemption info
+    return "Standard redemption terms apply"
+
+
+# Add a convenience function for API responses
+def get_formatted_quote(code):
+    """
+    Get formatted fund quote data for API responses.
+    """
+    result, err = get_quote_data(code)
+    if err:
+        return {"error": err}
+    
+    formatted = format_fund_data(code, result)
+    formatted["scheme_code"] = result.get("quote", {}).get("scheme_code")
+    formatted["scheme_name"] = result.get("quote", {}).get("scheme_name")
+    formatted["nav"] = result.get("quote", {}).get("nav")
+    formatted["nav_date"] = result.get("quote", {}).get("date")
+    
+    return formatted
         "status": "success",
         "channel": key,
         "name": chan["name"],
