@@ -2027,6 +2027,22 @@ def resolve_channel_live_stream(channel_key="aajtak"):
         is_live_now = True
 
     result = {
+        "status": "success",
+        "channel": key,
+        "name": chan["name"],
+        "full_name": chan.get("full_name", chan["name"]),
+        "badge": chan.get("badge", ""),
+        "tag": chan.get("tag", ""),
+        "video_id": active_video_id or chan.get("fallback_video_id") or "",
+        "embed_url": embed_url,
+        "watch_url": chan.get("watch_url", ""),
+        "title": live_title,
+        "is_live": is_live_now,
+        "updated_at": datetime.now(IST).strftime("%I:%M %p IST")
+    }
+    _live_stream_cache["data"][key] = result
+    _live_stream_cache["timestamp"][key] = now
+    return result
 # ==============================================================================
 # FUND DATA FORMATTER
 # ==============================================================================
@@ -2209,23 +2225,7 @@ def get_formatted_quote(code):
     formatted["nav_date"] = result.get("quote", {}).get("date")
     
     return formatted
-        "status": "success",
-        "channel": key,
-        "name": chan["name"],
-        "full_name": chan["full_name"],
-        "badge": chan["badge"],
-        "tag": chan["tag"],
-        "video_id": active_video_id or chan.get("fallback_video_id") or "",
-        "embed_url": embed_url,
-        "watch_url": chan["watch_url"],
-        "title": live_title,
-        "is_live": is_live_now,
-        "updated_at": datetime.now(IST).strftime("%I:%M %p IST")
-    }
 
-    _live_stream_cache["data"][key] = result
-    _live_stream_cache["timestamp"][key] = now
-    return result
 
 
 def get_live_stream_catalog():
