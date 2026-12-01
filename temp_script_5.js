@@ -27228,7 +27228,7 @@
     window.FloatingLiveDesk = {
       toggle: function(e) {
         if (e) { e.stopPropagation(); e.preventDefault(); }
-        isOpen ? this.close() : this.open();
+        isOpen ? window.FloatingLiveDesk.close() : window.FloatingLiveDesk.open();
       },
 
       open: function() {
