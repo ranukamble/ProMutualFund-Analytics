@@ -988,15 +988,16 @@ def build_mf_research_context(message: str) -> dict:
             for s in candidates:
                 code = str(s.get('code'))
                 q, adv = _safe_quote_and_metrics(code)
+                q_quote = q.get('quote', {}) if isinstance(q, dict) else {}
                 context['overnight_funds'].append({
                     'code': code,
-                    'name': q.get('scheme_name') or s.get('name'),
-                    'amc': q.get('fund_house') or s.get('amc'),
-                    'category': q.get('scheme_category') or s.get('category'),
-                    'nav': q.get('nav'),
-                    'last_updated': q.get('last_updated'),
-                    'return_1y': adv.get('cagr_1y') or q.get('return_1y'),
-                    'return_3y': adv.get('cagr_3y') or q.get('return_3y'),
+                    'name': q_quote.get('scheme_name') or s.get('name'),
+                    'amc': q_quote.get('fund_house') or s.get('amc'),
+                    'category': q_quote.get('scheme_category') or s.get('category'),
+                    'nav': q_quote.get('nav'),
+                    'last_updated': q_quote.get('last_updated'),
+                    'return_1y': adv.get('cagr_1y') or q_quote.get('return_1y'),
+                    'return_3y': adv.get('cagr_3y') or q_quote.get('return_3y'),
                     'sharpe': adv.get('sharpe_ratio'),
                     'std_dev': adv.get('std_dev')
                 })
@@ -1011,13 +1012,14 @@ def build_mf_research_context(message: str) -> dict:
                 code = str(s.get('code'))
                 q, adv = _safe_quote_and_metrics(code)
                 if q or adv:
+                    q_quote = q.get('quote', {}) if isinstance(q, dict) else {}
                     context['matched_funds'].append({
                         'code': code,
-                        'name': q.get('scheme_name') or s.get('name'),
-                        'amc': q.get('fund_house') or s.get('amc'),
-                        'category': q.get('scheme_category') or s.get('category'),
-                        'nav': q.get('nav'),
-                        'last_updated': q.get('last_updated'),
+                        'name': q_quote.get('scheme_name') or s.get('name'),
+                        'amc': q_quote.get('fund_house') or s.get('amc'),
+                        'category': q_quote.get('scheme_category') or s.get('category'),
+                        'nav': q_quote.get('nav'),
+                        'last_updated': q_quote.get('last_updated'),
                         'cagr_1y': adv.get('cagr_1y'),
                         'cagr_3y': adv.get('cagr_3y'),
                         'cagr_5y': adv.get('cagr_5y'),
