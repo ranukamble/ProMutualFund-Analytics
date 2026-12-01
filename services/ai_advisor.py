@@ -1239,16 +1239,30 @@ def build_research_fallback_response(message: str, ctx: dict) -> str:
         )
 
     # 7. General helpful research response
-    return (
-        "### 👋 Aria — AI Financial Research Assistant\n\n"
-        "I can help you research Indian mutual funds using live AMFI data and platform analytics. Try asking:\n\n"
-        "- **Fund Lookup & Comparison:** *\"Compare Parag Parikh Flexi Cap and HDFC Mid-Cap Opportunities\"* (or provide 6-digit AMFI codes)\n"
-        "- **Category Screening:** *\"Which overnight mutual fund is best currently?\"*\n"
-        "- **SIP Projections:** *\"Calculate SIP returns for ₹15,000 per month for 10 years at 12%\"*\n"
-        "- **Portfolio Review:** *\"Analyse my saved investment portfolio\"*\n"
-        "- **Risk & Education:** *\"Explain Sharpe ratio, Beta, and Maximum Drawdown\"*\n\n"
-        "*Tip: Configure `COHERE_API_KEY` in `.env` to enable full generative LLM reasoning alongside live AMFI data.*"
-    )
+    cohere_key = os.getenv("COHERE_API_KEY", "").strip()
+    api_key_configured = bool(cohere_key and cohere_key != "your_cohere_api_key_here")
+
+    if api_key_configured:
+        return (
+            "### 👋 Aria — AI Financial Research Assistant\n\n"
+            "I can help you research Indian mutual funds using live AMFI data and platform analytics. Try asking:\n\n"
+            "- **Fund Lookup & Comparison:** *\"Compare Parag Parikh Flexi Cap and HDFC Mid-Cap Opportunities\"* (or provide 6-digit AMFI codes)\n"
+            "- **Category Screening:** *\"Which overnight mutual fund is best currently?\"*\n"
+            "- **SIP Projections:** *\"Calculate SIP returns for ₹15,000 per month for 10 years at 12%\"*\n"
+            "- **Portfolio Review:** *\"Analyse my saved investment portfolio\"*\n"
+            "- **Risk & Education:** *\"Explain Sharpe ratio, Beta, and Maximum Drawdown\"*\n"
+        )
+    else:
+        return (
+            "### 👋 Aria — AI Financial Research Assistant\n\n"
+            "I can help you research Indian mutual funds using live AMFI data and platform analytics. Try asking:\n\n"
+            "- **Fund Lookup & Comparison:** *\"Compare Parag Parikh Flexi Cap and HDFC Mid-Cap Opportunities\"* (or provide 6-digit AMFI codes)\n"
+            "- **Category Screening:** *\"Which overnight mutual fund is best currently?\"*\n"
+            "- **SIP Projections:** *\"Calculate SIP returns for ₹15,000 per month for 10 years at 12%\"*\n"
+            "- **Portfolio Review:** *\"Analyse my saved investment portfolio\"*\n"
+            "- **Risk & Education:** *\"Explain Sharpe ratio, Beta, and Maximum Drawdown\"*\n\n"
+            "*Tip: Configure `COHERE_API_KEY` in `.env` to enable full generative LLM reasoning alongside live AMFI data.*"
+        )
 
 
 def ai_research_completion(message: str, chat_history: list) -> dict:
