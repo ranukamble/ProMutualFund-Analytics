@@ -22,3 +22,4 @@ android/local.properties
 # Vercel
 vercel.json
 .vercel/
+.andromity/

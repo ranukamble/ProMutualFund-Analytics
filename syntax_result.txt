@@ -1,0 +1,166 @@
+Found 6 inline script tags in c:\Users\v2spl_p5nx879\Downloads\mftool-master\templates\index.html
+
+--- Checking Script #1 starting at line 18 (314 chars, 8 lines) ---
+Script #1: Node syntax check PASSED OK!
+
+--- Checking Script #2 starting at line 28 (0 chars, 0 lines) ---
+Script #2: Node syntax check PASSED OK!
+
+--- Checking Script #3 starting at line 30 (0 chars, 0 lines) ---
+Script #3: Node syntax check PASSED OK!
+
+--- Checking Script #4 starting at line 32 (0 chars, 0 lines) ---
+Script #4: Node syntax check PASSED OK!
+
+--- Checking Script #5 starting at line 11437 (696150 chars, 13836 lines) ---
+Script #5: Node syntax check PASSED OK!
+Mismatched closing ')' at line 11565:17. Top of stack: ('${', 11561, 111)
+Mismatched closing '}' at line 14088:8. Top of stack: ('(', 11637, 32)
+Mismatched closing ']' at line 14215:6. Top of stack: ('(', 11637, 32)
+Mismatched closing '}' at line 14219:4. Top of stack: ('(', 11637, 32)
+Mismatched closing ']' at line 14446:6. Top of stack: ('{', 14434, 8)
+Mismatched closing ')' at line 14452:116. Top of stack: ('${', 14452, 82)
+Mismatched closing ')' at line 14466:106. Top of stack: ('${', 14466, 72)
+Mismatched closing ')' at line 14607:11. Top of stack: ('${', 14605, 85)
+Mismatched closing '}' at line 14661:4. Top of stack: ('(', 14605, 33)
+Mismatched closing ')' at line 14674:7. Top of stack: ('${', 14671, 82)
+Mismatched closing ')' at line 14720:7. Top of stack: ('${', 14713, 195)
+Mismatched closing ')' at line 14880:63. Top of stack: ('${', 14880, 55)
+Mismatched closing '}' at line 14882:6. Top of stack: ('(', 14880, 27)
+Mismatched closing '}' at line 14883:4. Top of stack: ('(', 14880, 27)
+Mismatched closing ')' at line 15126:58. Top of stack: ('${', 15126, 53)
+Mismatched closing ')' at line 15237:9. Top of stack: ('${', 15234, 14)
+Mismatched closing ')' at line 15388:33. Top of stack: ('${', 15386, 114)
+Mismatched closing '}' at line 15476:6. Top of stack: ('(', 15383, 45)
+Mismatched closing ')' at line 15551:11. Top of stack: ('${', 15531, 22)
+Mismatched closing ')' at line 15581:9. Top of stack: ('${', 15576, 83)
+Mismatched closing ')' at line 15604:9. Top of stack: ('${', 15602, 192)
+Mismatched closing ']' at line 16005:8. Top of stack: ('{', 15997, 10)
+Mismatched closing ')' at line 16050:9. Top of stack: ('${', 16048, 18)
+Mismatched closing ')' at line 16061:9. Top of stack: ('${', 16058, 14)
+Mismatched closing ')' at line 16073:9. Top of stack: ('${', 16069, 16)
+Mismatched closing ')' at line 16080:9. Top of stack: ('${', 16078, 18)
+Mismatched closing ')' at line 16413:80. Top of stack: ('${', 16413, 35)
+Mismatched closing ')' at line 16432:79. Top of stack: ('${', 16432, 34)
+Mismatched closing '}' at line 16435:8. Top of stack: ('(', 16432, 25)
+Mismatched closing '}' at line 16436:6. Top of stack: ('(', 16432, 25)
+Mismatched closing ']' at line 16588:18. Top of stack: ('${', 16587, 80)
+Mismatched closing '}' at line 16626:6. Top of stack: ('[', 16585, 25)
+Mismatched closing ')' at line 16626:7. Top of stack: ('[', 16585, 25)
+Mismatched closing '}' at line 16634:4. Top of stack: ('[', 16585, 25)
+Mismatched closing ')' at line 16664:7. Top of stack: ('{', 16660, 17)
+Mismatched closing ')' at line 16674:7. Top of stack: ('${', 16671, 187)
+Mismatched closing ')' at line 16700:23. Top of stack: ('${', 16698, 59)
+Mismatched closing ')' at line 16701:12. Top of stack: ('${', 16697, 161)
+Mismatched closing ')' at line 16792:9. Top of stack: ('${', 16789, 90)
+Mismatched closing ')' at line 16797:537. Top of stack: ('${', 16797, 513)
+Mismatched closing ')' at line 16823:7. Top of stack: ('${', 16822, 249)
+Mismatched closing ')' at line 16834:319. Top of stack: ('${', 16834, 292)
+Mismatched closing ')' at line 16922:48. Top of stack: ('${', 16922, 31)
+Mismatched closing '}' at line 16924:4. Top of stack: ('(', 16922, 13)
+Mismatched closing ')' at line 17069:7. Top of stack: ('${', 17068, 249)
+Mismatched closing ')' at line 17079:13. Top of stack: ('${', 17077, 85)
+Mismatched closing ')' at line 17109:7. Top of stack: ('${', 17106, 20)
+Mismatched closing '}' at line 19182:155. Top of stack: ('(', 17224, 34)
+Mismatched closing ')' at line 21012:15. Top of stack: ('${', 21011, 17)
+Mismatched closing ')' at line 21016:12. Top of stack: ('${', 21006, 50)
+Mismatched closing ')' at line 21026:62. Top of stack: ('${', 21026, 55)
+Mismatched closing ')' at line 21028:62. Top of stack: ('${', 21028, 55)
+Mismatched closing ')' at line 21031:62. Top of stack: ('${', 21031, 55)
+Mismatched closing ')' at line 21032:68. Top of stack: ('${', 21032, 61)
+Mismatched closing ')' at line 21039:62. Top of stack: ('${', 21039, 55)
+Mismatched closing ')' at line 21041:62. Top of stack: ('${', 21041, 55)
+Mismatched closing ')' at line 21085:15. Top of stack: ('${', 21083, 362)
+Mismatched closing ']' at line 21099:6. Top of stack: ('{', 21097, 8)
+Mismatched closing ')' at line 21124:9. Top of stack: ('${', 21110, 96)
+Mismatched closing ')' at line 21186:7. Top of stack: ('{', 21161, 17)
+Mismatched closing ')' at line 21282:15. Top of stack: ('${', 21278, 65)
+Mismatched closing ')' at line 21297:65. Top of stack: ('${', 21297, 26)
+Mismatched closing ')' at line 21301:65. Top of stack: ('${', 21301, 26)
+Mismatched closing '}' at line 21306:4. Top of stack: ('(', 21301, 17)
+Mismatched closing ')' at line 21326:98. Top of stack: ('${', 21326, 69)
+Mismatched closing ')' at line 21335:15. Top of stack: ('${', 21334, 17)
+Mismatched closing ')' at line 21339:12. Top of stack: ('${', 21329, 32)
+Mismatched closing ')' at line 21363:57. Top of stack: ('${', 21363, 52)
+Mismatched closing ')' at line 21377:80. Top of stack: ('${', 21377, 29)
+Mismatched closing ')' at line 21497:7. Top of stack: ('{', 21472, 17)
+Mismatched closing ')' at line 21521:98. Top of stack: ('${', 21521, 69)
+Mismatched closing ')' at line 21530:15. Top of stack: ('${', 21529, 17)
+Mismatched closing ')' at line 21534:12. Top of stack: ('${', 21524, 32)
+Mismatched closing ')' at line 21578:11. Top of stack: ('${', 21576, 50)
+Mismatched closing ')' at line 21610:7. Top of stack: ('{', 21607, 54)
+Mismatched closing ')' at line 21610:8. Top of stack: ('{', 21607, 54)
+Mismatched closing ')' at line 21612:87. Top of stack: ('${', 21612, 26)
+Mismatched closing ')' at line 21703:13. Top of stack: ('${', 21698, 18)
+Mismatched closing ')' at line 21722:13. Top of stack: ('${', 21719, 94)
+Mismatched closing ')' at line 21767:9. Top of stack: ('{', 21732, 42)
+Mismatched closing '}' at line 21769:4. Top of stack: ('(', 21732, 36)
+Mismatched closing ')' at line 21792:85. Top of stack: ('${', 21792, 25)
+Mismatched closing ')' at line 21926:7. Top of stack: ('{', 21901, 17)
+Mismatched closing ')' at line 21962:11. Top of stack: ('${', 21959, 50)
+Mismatched closing ')' at line 22044:84. Top of stack: ('${', 22044, 26)
+Mismatched closing ')' at line 22129:15. Top of stack: ('${', 22126, 66)
+Mismatched closing ')' at line 22157:13. Top of stack: ('${', 22154, 18)
+Mismatched closing ')' at line 22301:11. Top of stack: ('${', 22299, 108)
+Mismatched closing ')' at line 22322:63. Top of stack: ('${', 22322, 55)
+Mismatched closing '}' at line 22324:6. Top of stack: ('(', 22322, 37)
+Mismatched closing ')' at line 22380:60. Top of stack: ('${', 22380, 52)
+Mismatched closing ')' at line 22534:144. Top of stack: ('${', 22534, 134)
+Mismatched closing ')' at line 22568:103. Top of stack: ('${', 22568, 87)
+Mismatched closing '}' at line 22571:8. Top of stack: ('(', 22568, 76)
+Mismatched closing ')' at line 22589:17. Top of stack: ('${', 22587, 219)
+Mismatched closing ')' at line 22805:7. Top of stack: ('{', 22776, 17)
+Mismatched closing ')' at line 22814:89. Top of stack: ('${', 22814, 35)
+Mismatched closing ')' at line 22821:93. Top of stack: ('${', 22821, 39)
+Mismatched closing '}' at line 22825:4. Top of stack: ('(', 22821, 17)
+Mismatched closing ')' at line 23309:9. Top of stack: ('${', 23305, 51)
+Mismatched closing ')' at line 23733:143. Top of stack: ('${', 23733, 130)
+Mismatched closing ')' at line 24285:143. Top of stack: ('${', 24285, 130)
+Mismatched closing ')' at line 24359:11. Top of stack: ('${', 24355, 18)
+Mismatched closing ')' at line 24636:11. Top of stack: ('${', 24632, 38)
+Mismatched closing ')' at line 24818:90. Top of stack: ('${', 24818, 55)
+Mismatched closing '}' at line 24825:6. Top of stack: ('(', 24817, 49)
+Mismatched closing ')' at line 24845:75. Top of stack: ('${', 24845, 52)
+Unclosed tokens at end of Script #5 (count 744):
+  Token '${' opened at line 25186:87
+  Token '${' opened at line 25190:82
+  Token '${' opened at line 25198:16
+  Token '${' opened at line 25200:26
+  Token '${' opened at line 25203:65
+  Token '${' opened at line 25204:61
+  Token '${' opened at line 25208:64
+  Token '${' opened at line 25209:67
+  Token '${' opened at line 25213:64
+  Token '${' opened at line 25216:16
+
+--- Checking Script #6 starting at line 27195 (33056 chars, 719 lines) ---
+Script #6: Node syntax check PASSED OK!
+Mismatched closing ')' at line 27391:66. Top of stack: ('${', 27391, 37)
+Mismatched closing ')' at line 27424:13. Top of stack: ('${', 27420, 28)
+Mismatched closing ')' at line 27425:11. Top of stack: ('${', 27417, 20)
+Mismatched closing ')' at line 27434:11. Top of stack: ('{', 27426, 24)
+Mismatched closing ')' at line 27466:91. Top of stack: ('${', 27466, 72)
+Mismatched closing '}' at line 27481:10. Top of stack: ('(', 27478, 84)
+Mismatched closing '}' at line 27482:8. Top of stack: ('(', 27478, 84)
+Mismatched closing '}' at line 27484:6. Top of stack: ('(', 27478, 84)
+Mismatched closing '}' at line 27684:4. Top of stack: ('(', 27478, 84)
+Mismatched closing '}' at line 27689:2. Top of stack: ('(', 27478, 84)
+Mismatched closing ')' at line 27715:10. Top of stack: ('${', 27714, 49)
+Mismatched closing '}' at line 27721:2. Top of stack: ('(', 27713, 48)
+Mismatched closing ')' at line 27727:117. Top of stack: ('${', 27727, 95)
+Mismatched closing ']' at line 27764:4. Top of stack: ('{', 27763, 6)
+Mismatched closing ')' at line 27773:7. Top of stack: ('${', 27771, 40)
+Mismatched closing ')' at line 27862:5. Top of stack: ('${', 27861, 106)
+Mismatched closing ')' at line 27880:7. Top of stack: ('${', 27876, 47)
+Mismatched closing '}' at line 27898:2. Top of stack: ('(', 27876, 30)
+Unclosed tokens at end of Script #6 (count 62):
+  Token '${' opened at line 27770:40
+  Token '{' opened at line 27843:38
+  Token '(' opened at line 27855:33
+  Token '{' opened at line 27855:44
+  Token '${' opened at line 27861:22
+  Token '${' opened at line 27861:68
+  Token '{' opened at line 27865:43
+  Token '{' opened at line 27874:8
+  Token '(' opened at line 27876:30
+  Token '{' opened at line 27900:39

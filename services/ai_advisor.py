@@ -814,3 +814,528 @@ DO NOT use generic placeholder text. Return ONLY plain text paragraphs."""
     }
 
 
+# ==============================================================================
+# ARIA – AI FINANCIAL RESEARCH ASSISTANT (DEDICATED FULL-PAGE ASSISTANT)
+# ==============================================================================
+
+AI_RESEARCH_PREAMBLE = """
+You are Aria, the AI Financial Research Assistant for Pro Mutual Fund Analytics.
+You help users with Indian mutual fund research, fund comparisons, portfolio analytics,
+SIP calculations, risk metrics, and financial education.
+
+CRITICAL DATA INTEGRITY RULES:
+1. NEVER invent NAV, AUM, returns, expense ratios, fund managers, or market figures.
+2. When verified platform data is provided in the [VERIFIED PLATFORM DATA] block below,
+   use ONLY those exact numbers and clearly label them as **Verified Platform Data**.
+3. For mathematical projections (e.g. SIP future value), state the assumed annual return rate
+   explicitly and label them as **Calculated Financial Values (Illustrative)**.
+4. For conceptual explanations or general frameworks, label or present them clearly as
+   educational insights — never as guaranteed financial advice.
+5. If specific live data (such as AUM, expense ratio, or a fund not in the context) is not
+   available, explicitly state that it is unavailable rather than guessing.
+6. Format responses cleanly using Markdown: headings, bullet points, numbered lists,
+   comparison tables, and formulas where helpful.
+"""
+
+
+def trim_chat_history(chat_history: list, max_turns: int = 12, max_chars: int = 6000) -> list:
+    """
+    Context-window management: keeps the most recent relevant messages within char/turn bounds.
+    """
+    if not isinstance(chat_history, list):
+        return []
+    cleaned = []
+    total_chars = 0
+    for msg in reversed(chat_history[-max_turns * 2:]):
+        if not isinstance(msg, dict):
+            continue
+        role = msg.get('role', 'user')
+        content = str(msg.get('content', '') or '').strip()
+        if not content:
+            continue
+        if len(content) > 2000:
+            content = content[:2000] + "..."
+        if total_chars + len(content) > max_chars and cleaned:
+            break
+        cleaned.append({'role': role, 'content': content})
+        total_chars += len(content)
+    cleaned.reverse()
+    return cleaned
+
+
+def _compute_sip_projection(monthly_amount: float, years: int, annual_rate_pct: float = 12.0) -> dict:
+    """Exact SIP future value formula: FV = P * [((1 + r)^n - 1) / r] * (1 + r)."""
+    months = int(years) * 12
+    r = (annual_rate_pct / 100.0) / 12.0
+    total_invested = monthly_amount * months
+    if r <= 0:
+        fv = total_invested
+    else:
+        fv = monthly_amount * (((1 + r) ** months - 1) / r) * (1 + r)
+    est_gains = fv - total_invested
+    return {
+        'monthly_amount': round(monthly_amount, 2),
+        'years': int(years),
+        'months': months,
+        'annual_rate_pct': annual_rate_pct,
+        'total_invested': round(total_invested, 2),
+        'future_value': round(fv, 2),
+        'estimated_gains': round(est_gains, 2)
+    }
+
+
+def _find_matching_schemes(query_text: str, limit: int = 5) -> list:
+    """Search active AMFI schemes list for scheme codes or name matches."""
+    try:
+        from services.market_data import get_all_schemes_list
+        schemes = get_all_schemes_list() or []
+        if not schemes:
+            return []
+
+        # Direct 6-digit scheme codes in message
+        codes = re.findall(r'\b(\d{6})\b', query_text)
+        matches = []
+        seen = set()
+        if codes:
+            code_map = {str(s.get('code')): s for s in schemes}
+            for c in codes:
+                if c in code_map and c not in seen:
+                    matches.append(code_map[c])
+                    seen.add(c)
+
+        # Keyword search across scheme names
+        stop_words = {
+            'which', 'what', 'compare', 'between', 'versus', 'fund', 'funds', 'mutual',
+            'scheme', 'schemes', 'best', 'currently', 'explain', 'analyse', 'analyze',
+            'about', 'tell', 'show', 'give', 'with', 'from', 'that', 'this', 'your',
+            'plan', 'direct', 'growth', 'regular', 'currently', 'current', 'trends'
+        }
+        tokens = [
+            t.lower() for t in re.findall(r'[a-zA-Z0-9]{3,}', query_text)
+            if t.lower() not in stop_words
+        ]
+        if tokens and len(matches) < limit:
+            scored = []
+            for s in schemes:
+                name_l = str(s.get('name', '')).lower()
+                if not name_l:
+                    continue
+                score = sum(1 for tok in tokens if tok in name_l)
+                if score > 0:
+                    if 'direct' in name_l and 'growth' in name_l:
+                        score += 0.5
+                    scored.append((score, s))
+            scored.sort(key=lambda x: x[0], reverse=True)
+            for _, s in scored:
+                c = str(s.get('code'))
+                if c not in seen:
+                    matches.append(s)
+                    seen.add(c)
+                if len(matches) >= limit:
+                    break
+        return matches[:limit]
+    except Exception as e:
+        print(f"[Aria Research] Scheme search error: {e}")
+        return []
+
+
+def _safe_quote_and_metrics(code: str) -> tuple:
+    """Safely fetch quote dict (unpacking (result, err) tuple) and advanced metrics dict."""
+    from services.market_data import get_quote_data, get_advanced_metrics
+    q_raw = get_quote_data(code)
+    q = {}
+    if isinstance(q_raw, tuple):
+        res, err = q_raw
+        if not err and isinstance(res, dict):
+            q = res
+    elif isinstance(q_raw, dict):
+        q = q_raw
+
+    adv_raw = get_advanced_metrics(code)
+    adv = adv_raw if isinstance(adv_raw, dict) else {}
+    return q, adv
+
+
+def build_mf_research_context(message: str) -> dict:
+    """
+    Gathers verified Mutual Fund data, analytics, SIP math, saved portfolios,
+    and market indicators from existing backend services based on the user's query.
+    Never fabricates data.
+    """
+    msg_l = (message or '').lower()
+    context = {
+        'matched_funds': [],
+        'comparison': None,
+        'overnight_funds': [],
+        'sip_calculation': None,
+        'saved_portfolios': [],
+        'market_mood': None,
+        'news_headlines': []
+    }
+
+    # 1. Overnight / Liquid fund query
+    if 'overnight' in msg_l or 'liquid' in msg_l:
+        try:
+            from services.market_data import get_all_schemes_list
+            schemes = get_all_schemes_list() or []
+            kw = 'overnight' if 'overnight' in msg_l else 'liquid'
+            candidates = [
+                s for s in schemes
+                if kw in str(s.get('name', '')).lower()
+                and 'direct' in str(s.get('name', '')).lower()
+                and 'growth' in str(s.get('name', '')).lower()
+            ][:5]
+            for s in candidates:
+                code = str(s.get('code'))
+                q, adv = _safe_quote_and_metrics(code)
+                context['overnight_funds'].append({
+                    'code': code,
+                    'name': q.get('scheme_name') or s.get('name'),
+                    'amc': q.get('fund_house') or s.get('amc'),
+                    'category': q.get('scheme_category') or s.get('category'),
+                    'nav': q.get('nav'),
+                    'last_updated': q.get('last_updated'),
+                    'return_1y': adv.get('cagr_1y') or q.get('return_1y'),
+                    'return_3y': adv.get('cagr_3y') or q.get('return_3y'),
+                    'sharpe': adv.get('sharpe_ratio'),
+                    'std_dev': adv.get('std_dev')
+                })
+        except Exception as e:
+            print(f"[Aria Research] Overnight/Liquid lookup error: {e}")
+
+    # 2. Specific scheme lookup / comparison
+    if any(k in msg_l for k in ['compare', 'vs', 'versus', 'nav', 'cagr', 'sharpe', 'alpha', 'beta', 'fund', 'scheme']) or re.search(r'\b\d{6}\b', msg_l):
+        try:
+            matches = _find_matching_schemes(message, limit=3)
+            for s in matches:
+                code = str(s.get('code'))
+                q, adv = _safe_quote_and_metrics(code)
+                if q or adv:
+                    context['matched_funds'].append({
+                        'code': code,
+                        'name': q.get('scheme_name') or s.get('name'),
+                        'amc': q.get('fund_house') or s.get('amc'),
+                        'category': q.get('scheme_category') or s.get('category'),
+                        'nav': q.get('nav'),
+                        'last_updated': q.get('last_updated'),
+                        'cagr_1y': adv.get('cagr_1y'),
+                        'cagr_3y': adv.get('cagr_3y'),
+                        'cagr_5y': adv.get('cagr_5y'),
+                        'std_dev': adv.get('std_dev'),
+                        'sharpe_ratio': adv.get('sharpe_ratio'),
+                        'sortino_ratio': adv.get('sortino_ratio'),
+                        'beta': adv.get('beta'),
+                        'alpha': adv.get('alpha'),
+                        'max_drawdown': adv.get('max_drawdown')
+                    })
+            if ('compare' in msg_l or 'vs' in msg_l or 'versus' in msg_l) and len(context['matched_funds']) >= 2:
+                from services.analytics import compare_funds_metrics
+                codes = [f['code'] for f in context['matched_funds'][:3]]
+                context['comparison'] = compare_funds_metrics(codes)
+        except Exception as e:
+            print(f"[Aria Research] Fund lookup/compare error: {e}")
+
+    # 3. SIP Calculator query
+    if 'sip' in msg_l or 'return' in msg_l and any(u in msg_l for u in ['year', 'yr', 'month', 'lakh', '₹', 'rs']):
+        amt = 10000.0
+        years = 10
+        rate = 12.0
+        m_amt = re.search(r'(?:₹|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(k|lakh|lac)?', msg_l)
+        if m_amt and ('₹' in msg_l or 'rs' in msg_l or 'sip' in msg_l):
+            raw_num = float(m_amt.group(1).replace(',', ''))
+            unit = (m_amt.group(2) or '').lower()
+            if unit == 'k':
+                raw_num *= 1000
+            elif unit in ('lakh', 'lac'):
+                raw_num *= 100000
+            if raw_num >= 500:
+                amt = raw_num
+        m_yr = re.search(r'(\d+)\s*(?:years?|yrs?|y\b)', msg_l)
+        if m_yr:
+            yr_val = int(m_yr.group(1))
+            if 1 <= yr_val <= 50:
+                years = yr_val
+        m_rate = re.search(r'(\d+(?:\.\d+)?)\s*%', msg_l)
+        if m_rate:
+            r_val = float(m_rate.group(1))
+            if 1.0 <= r_val <= 35.0:
+                rate = r_val
+        context['sip_calculation'] = _compute_sip_projection(amt, years, rate)
+
+    # 4. Portfolio Analysis query
+    if 'portfolio' in msg_l or 'holdings' in msg_l or 'allocation' in msg_l:
+        try:
+            from services.portfolio_builder import list_saved_portfolios
+            portfolios = list_saved_portfolios() or []
+            context['saved_portfolios'] = portfolios[:3]
+        except Exception as e:
+            print(f"[Aria Research] Portfolio lookup error: {e}")
+
+    # 5. Market Mood / Trends query
+    if any(k in msg_l for k in ['trend', 'market', 'mood', 'news', 'nifty', 'sensex', 'outlook']):
+        try:
+            from services.market_data import get_real_market_mood, get_live_news_feed
+            context['market_mood'] = get_real_market_mood()
+            news = get_live_news_feed(category='all', mode='financial')
+            if isinstance(news, dict):
+                articles = news.get('articles') or []
+            elif isinstance(news, list):
+                articles = news
+            else:
+                articles = []
+            context['news_headlines'] = [
+                {'title': a.get('title'), 'source': a.get('source'), 'published': a.get('published')}
+                for a in articles[:5] if isinstance(a, dict) and a.get('title')
+            ]
+        except Exception as e:
+            print(f"[Aria Research] Market trends lookup error: {e}")
+
+    return context
+
+
+def _format_context_for_prompt(ctx: dict) -> str:
+    """Serialize non-empty verified context sections for the LLM preamble."""
+    sections = {}
+    for k, v in ctx.items():
+        if v:
+            sections[k] = v
+    if not sections:
+        return ""
+    return "\n\n[VERIFIED PLATFORM DATA]\n" + json.dumps(sections, indent=2, default=str)[:4500]
+
+
+def build_research_fallback_response(message: str, ctx: dict) -> str:
+    """
+    Deterministic, data-grounded research response when COHERE_API_KEY is not configured.
+    Uses only verified platform data and exact mathematical formulas. Never fabricates data.
+    """
+    msg_l = (message or '').lower()
+    parts = []
+
+    # 1. Overnight / Liquid funds
+    if ctx.get('overnight_funds'):
+        parts.append("### 💧 Overnight & Liquid Mutual Funds (Verified AMFI Data)\n")
+        parts.append("Here are Direct Growth schemes retrieved from the live AMFI database:\n")
+        parts.append("| Scheme Name | Code | Latest NAV (₹) | 1Y Return | 3Y CAGR | Sharpe |")
+        parts.append("|---|---|---:|---:|---:|---:|")
+        for f in ctx['overnight_funds']:
+            nav = f"₹{f['nav']}" if f.get('nav') is not None else "Unavailable"
+            r1 = f"{f['return_1y']}%" if f.get('return_1y') is not None else "Unavailable"
+            r3 = f"{f['return_3y']}%" if f.get('return_3y') is not None else "Unavailable"
+            sh = f"{f['sharpe']}" if f.get('sharpe') is not None else "Unavailable"
+            parts.append(f"| {f['name']} | `{f['code']}` | {nav} | {r1} | {r3} | {sh} |")
+        parts.append(
+            "\n**AI Explanation:** Overnight funds invest in securities maturing in 1 business day (TREPS/reverse repo), "
+            "carrying minimal interest-rate and credit risk. Choose **Direct – Growth** plans to avoid distributor commission drag. "
+            "*Note: Expense ratio and AUM are not available in the local AMFI feed; verify those on the AMC factsheet before investing.*"
+        )
+        return "\n".join(parts)
+
+    # 2. Fund Comparison / Matched Funds
+    if ctx.get('matched_funds'):
+        funds = ctx['matched_funds']
+        parts.append("### 📊 Mutual Fund Research & Comparison (Verified Platform Data)\n")
+        parts.append("| Metric | " + " | ".join(f"**{f.get('name', f['code'])}**" for f in funds) + " |")
+        parts.append("|---|" + "|".join("---:" for _ in funds) + "|")
+        rows = [
+            ("Scheme Code", lambda f: f"`{f['code']}`"),
+            ("AMC", lambda f: f.get('amc') or "Unavailable"),
+            ("Category", lambda f: f.get('category') or "Unavailable"),
+            ("Latest NAV", lambda f: f"₹{f['nav']}" if f.get('nav') is not None else "Unavailable"),
+            ("1Y Return", lambda f: f"{f['cagr_1y']}%" if f.get('cagr_1y') is not None else "Unavailable"),
+            ("3Y CAGR", lambda f: f"{f['cagr_3y']}%" if f.get('cagr_3y') is not None else "Unavailable"),
+            ("5Y CAGR", lambda f: f"{f['cagr_5y']}%" if f.get('cagr_5y') is not None else "Unavailable"),
+            ("Std Deviation", lambda f: f"{f['std_dev']}%" if f.get('std_dev') is not None else "Unavailable"),
+            ("Sharpe Ratio", lambda f: f"{f['sharpe_ratio']}" if f.get('sharpe_ratio') is not None else "Unavailable"),
+            ("Sortino Ratio", lambda f: f"{f['sortino_ratio']}" if f.get('sortino_ratio') is not None else "Unavailable"),
+            ("Beta", lambda f: f"{f['beta']}" if f.get('beta') is not None else "Unavailable"),
+            ("Alpha", lambda f: f"{f['alpha']}%" if f.get('alpha') is not None else "Unavailable"),
+            ("Max Drawdown", lambda f: f"{f['max_drawdown']}%" if f.get('max_drawdown') is not None else "Unavailable"),
+        ]
+        for label, fn in rows:
+            parts.append(f"| {label} | " + " | ".join(str(fn(f)) for f in funds) + " |")
+        parts.append(
+            "\n**AI Explanation:** Higher Sharpe and Sortino ratios indicate better risk-adjusted returns, while lower Maximum Drawdown "
+            "indicates stronger downside protection. You can also run a deeper side-by-side chart in the **Compare** view on the dashboard."
+        )
+        return "\n".join(parts)
+
+    # 3. SIP Calculation
+    if ctx.get('sip_calculation'):
+        s = ctx['sip_calculation']
+        parts.append("### 🧮 SIP Return Calculation (Calculated Financial Values)\n")
+        parts.append(f"- **Monthly SIP Amount:** ₹{s['monthly_amount']:,.0f}")
+        parts.append(f"- **Investment Duration:** {s['years']} years ({s['months']} months)")
+        parts.append(f"- **Assumed Annual Return (Illustrative):** {s['annual_rate_pct']}% p.a.\n")
+        parts.append("| Summary Metric | Value |")
+        parts.append("|---|---:|")
+        parts.append(f"| Total Amount Invested | ₹{s['total_invested']:,.0f} |")
+        parts.append(f"| Estimated Wealth Gain | ₹{s['estimated_gains']:,.0f} |")
+        parts.append(f"| **Estimated Future Value** | **₹{s['future_value']:,.0f}** |")
+        parts.append(
+            "\n**Formula Used:**\n"
+            "$$FV = P \\times \\frac{(1 + r)^n - 1}{r} \\times (1 + r)$$\n"
+            "*Disclaimer: Calculated values are illustrative based on a constant assumed rate of return; actual mutual fund returns are market-linked and not guaranteed.*"
+        )
+        return "\n".join(parts)
+
+    # 4. Saved Portfolio Analysis
+    if 'portfolio' in msg_l or 'holdings' in msg_l:
+        portfolios = ctx.get('saved_portfolios') or []
+        if portfolios:
+            p = portfolios[0]
+            parts.append(f"### 💼 Saved Portfolio Analysis: {p.get('name', 'My Portfolio')} (Verified Platform Data)\n")
+            funds = p.get('funds') or p.get('holdings') or []
+            parts.append(f"- **Holdings Count:** {len(funds)}")
+            if p.get('risk_level'):
+                parts.append(f"- **Risk Profile:** {p.get('risk_level')}")
+            if funds:
+                parts.append("\n| Scheme | Allocation |")
+                parts.append("|---|---:|")
+                for h in funds[:10]:
+                    name = h.get('name') or h.get('scheme_name') or h.get('code', 'Unknown')
+                    wt = h.get('weight') or h.get('allocation') or h.get('percentage')
+                    parts.append(f"| {name} | {wt if wt is not None else 'N/A'}% |")
+            parts.append("\n**AI Explanation:** Review scheme overlap, Direct vs. Regular plans, and category diversification in the **Portfolio Builder** to minimize fee drag.")
+            return "\n".join(parts)
+        return (
+            "### 💼 Portfolio Analysis\n\n"
+            "**Unavailable Data:** No saved portfolios were found in your workspace (`saved_portfolios.json`).\n\n"
+            "**Next Steps:**\n"
+            "1. Open **Portfolio Builder** on the dashboard to create and save a portfolio.\n"
+            "2. Or paste your fund names/scheme codes and allocation percentages here, and I can help analyze diversification and risk."
+        )
+
+    # 5. Market Trends / Mood
+    if ctx.get('market_mood') or ctx.get('news_headlines'):
+        parts.append("### 📈 Mutual Fund Market Trends (Verified Platform Data)\n")
+        mood = ctx.get('market_mood')
+        if isinstance(mood, dict) and mood:
+            parts.append(f"- **Market Mood Index:** {mood.get('score', 'Unavailable')} ({mood.get('zone', mood.get('label', 'Unavailable'))})")
+        if ctx.get('news_headlines'):
+            parts.append("\n**Latest Financial Headlines:**")
+            for idx, a in enumerate(ctx['news_headlines'], 1):
+                src = f" — *{a['source']}*" if a.get('source') else ""
+                parts.append(f"{idx}. {a['title']}{src}")
+        parts.append("\n**AI Explanation:** During volatile or high-valuation phases, staggered **SIP / STP** allocations help average purchase cost rather than timing the market.")
+        return "\n".join(parts)
+
+    # 6. Risk Education
+    if 'risk' in msg_l or 'sharpe' in msg_l or 'drawdown' in msg_l or 'beta' in msg_l:
+        return (
+            "### 🛡️ Understanding Mutual Fund Risk Metrics\n\n"
+            "Key institutional risk metrics used in **Pro Mutual Fund Analytics**:\n\n"
+            "| Metric | What It Measures | What to Look For |\n"
+            "|---|---|---|\n"
+            "| **Standard Deviation** | Volatility of returns around the mean | Lower = more stable returns |\n"
+            "| **Beta** | Sensitivity to benchmark index swings | `< 1.0` = less volatile than benchmark |\n"
+            "| **Sharpe Ratio** | Excess return per unit of total risk | Higher (`> 1.0`) = better risk-adjusted return |\n"
+            "| **Sortino Ratio** | Excess return per unit of downside risk | Penalizes only negative volatility |\n"
+            "| **Alpha** | Outperformance vs. benchmark | Positive alpha = manager skill |\n"
+            "| **Max Drawdown** | Worst peak-to-trough decline | Shows worst-case historical loss |\n\n"
+            "*Ask me about any specific scheme (name or 6-digit AMFI code) to inspect its live risk metrics.*"
+        )
+
+    # 7. General helpful research response
+    return (
+        "### 👋 Aria — AI Financial Research Assistant\n\n"
+        "I can help you research Indian mutual funds using live AMFI data and platform analytics. Try asking:\n\n"
+        "- **Fund Lookup & Comparison:** *\"Compare Parag Parikh Flexi Cap and HDFC Mid-Cap Opportunities\"* (or provide 6-digit AMFI codes)\n"
+        "- **Category Screening:** *\"Which overnight mutual fund is best currently?\"*\n"
+        "- **SIP Projections:** *\"Calculate SIP returns for ₹15,000 per month for 10 years at 12%\"*\n"
+        "- **Portfolio Review:** *\"Analyse my saved investment portfolio\"*\n"
+        "- **Risk & Education:** *\"Explain Sharpe ratio, Beta, and Maximum Drawdown\"*\n\n"
+        "*Tip: Configure `COHERE_API_KEY` in `.env` to enable full generative LLM reasoning alongside live AMFI data.*"
+    )
+
+
+def ai_research_completion(message: str, chat_history: list) -> dict:
+    """
+    Non-streaming completion for the dedicated Aria Financial Research Assistant.
+    """
+    trimmed = trim_chat_history(chat_history)
+    mf_ctx = build_mf_research_context(message)
+    cohere_key = os.getenv("COHERE_API_KEY", "").strip()
+
+    if cohere_key and cohere_key != "your_cohere_api_key_here":
+        try:
+            import cohere
+            co = cohere.Client(cohere_key)
+            cohere_history = [
+                {"role": "USER" if m['role'] == 'user' else "CHATBOT", "message": m['content']}
+                for m in trimmed
+            ]
+            preamble = AI_RESEARCH_PREAMBLE + _format_context_for_prompt(mf_ctx)
+            response = co.chat(
+                message=message,
+                chat_history=cohere_history,
+                preamble=preamble,
+                model='command-r-plus-08-2024',
+                temperature=0.4,
+                max_tokens=1200
+            )
+            return {
+                'success': True,
+                'response': response.text,
+                'provider': 'cohere',
+                'tokens_used': response.meta.tokens.input_tokens if response.meta else None
+            }
+        except Exception as e:
+            print(f"[Aria Research] Cohere error ({e}), using built-in research engine.")
+
+    return {
+        'success': True,
+        'response': build_research_fallback_response(message, mf_ctx),
+        'provider': 'built-in-research',
+        'tokens_used': None
+    }
+
+
+def ai_research_stream(message: str, chat_history: list):
+    """
+    Generator yielding SSE-formatted JSON events for real-time streaming.
+    Uses Cohere chat_stream when COHERE_API_KEY is configured; otherwise emits
+    a single non-simulated full_response event from the built-in research engine.
+    """
+    trimmed = trim_chat_history(chat_history)
+    mf_ctx = build_mf_research_context(message)
+    cohere_key = os.getenv("COHERE_API_KEY", "").strip()
+
+    if cohere_key and cohere_key != "your_cohere_api_key_here":
+        try:
+            import cohere
+            co = cohere.Client(cohere_key)
+            cohere_history = [
+                {"role": "USER" if m['role'] == 'user' else "CHATBOT", "message": m['content']}
+                for m in trimmed
+            ]
+            preamble = AI_RESEARCH_PREAMBLE + _format_context_for_prompt(mf_ctx)
+            stream = co.chat_stream(
+                message=message,
+                chat_history=cohere_history,
+                preamble=preamble,
+                model='command-r-plus-08-2024',
+                temperature=0.4,
+                max_tokens=1200
+            )
+            for event in stream:
+                etype = getattr(event, 'event_type', None)
+                if etype == 'text-generation':
+                    text = getattr(event, 'text', '')
+                    if text:
+                        yield f"data: {json.dumps({'type': 'token', 'text': text})}\n\n"
+                elif etype == 'stream-end':
+                    yield f"data: {json.dumps({'type': 'done', 'provider': 'cohere'})}\n\n"
+                    return
+            yield f"data: {json.dumps({'type': 'done', 'provider': 'cohere'})}\n\n"
+            return
+        except Exception as e:
+            print(f"[Aria Research Stream] Cohere error ({e}), falling back to built-in research engine.")
+
+    # No fake word-by-word splitting: send complete verified research response cleanly
+    fallback_text = build_research_fallback_response(message, mf_ctx)
+    yield f"data: {json.dumps({'type': 'full', 'text': fallback_text, 'provider': 'built-in-research'})}\n\n"
+    yield f"data: {json.dumps({'type': 'done', 'provider': 'built-in-research'})}\n\n"
+
+
+

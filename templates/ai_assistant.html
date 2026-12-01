@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aria — AI Financial Research Assistant | Pro Mutual Fund Analytics</title>
+  <link rel="icon" type="image/png" href="/static/logo.png?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/ai_assistant.css?v=2">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+  <!-- Top Platform Navigation -->
+  <header class="top-nav">
+    <div class="nav-left">
+      <button class="icon-btn" onclick="AriaApp.toggleSidebar()" title="Toggle Conversation Sidebar">☰</button>
+      <a href="/dashboard" class="brand-link">
+        <img src="/static/logo.png" alt="Pro Mutual Fund Analytics">
+        <span>ProMutualFund</span>
+      </a>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="/dashboard" class="nav-pill">📊 Dashboard</a>
+      <a href="/dashboard#explorer" class="nav-pill">🔍 Fund Explorer</a>
+      <a href="/dashboard#analytics" class="nav-pill">📈 Analytics</a>
+      <a href="/dashboard#portfolio" class="nav-pill">💼 Portfolio Builder</a>
+      <a href="/ai-assistant" class="nav-pill active">✨ AI Assistant</a>
+      <button type="button" class="nav-pill" onclick="AriaApp.openSettings()">⚙️ Settings</button>
+    </nav>
+
+    <div class="nav-right">
+      <button type="button" id="themeToggleBtn" class="icon-btn" onclick="AriaApp.toggleTheme()" title="Toggle Light / Dark Theme">🌙</button>
+      <button type="button" class="icon-btn" onclick="AriaApp.openSettings()" title="Export, Import & Settings">⚙️</button>
+    </div>
+  </header>
+
+  <div class="ai-shell">
+    <div id="mobileBackdrop" class="mobile-backdrop" onclick="AriaApp.closeMobileSidebar()"></div>
+
+    <!-- Left Conversation Sidebar -->
+    <aside id="aiSidebar" class="ai-sidebar">
+      <div class="sidebar-header">
+        <div class="aria-brand-row">
+          <div class="aria-identity">
+            <div class="aria-avatar-sm">✨</div>
+            <div>
+              <div class="aria-name">Aria AI</div>
+              <div class="aria-sub">Financial Research Assistant</div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" onclick="AriaApp.toggleSidebar()" title="Collapse Sidebar">⟨</button>
+        </div>
+
+        <button type="button" class="btn-new-chat" onclick="AriaApp.startNewChat()">
+          <span>＋ New Chat</span>
+          <span style="font-size:11px; color:var(--text-dim);">Clean</span>
+        </button>
+
+        <div class="sidebar-search-wrap">
+          <span class="sidebar-search-icon">🔍</span>
+          <input type="text" id="sidebarSearchInput" class="sidebar-search" placeholder="Search conversations...">
+          <button type="button" id="sidebarSearchClear" class="sidebar-search-clear" onclick="document.getElementById('sidebarSearchInput').value=''; document.getElementById('sidebarSearchInput').dispatchEvent(new Event('input'));">✕</button>
+        </div>
+      </div>
+
+      <div id="sidebarConvList" class="sidebar-scroll"></div>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-actions">
+          <button type="button" class="sidebar-footer-btn" onclick="AriaApp.openSettings()">⚙️ Settings & Backup</button>
+        </div>
+        <div class="privacy-notice">
+          Your chat history is stored locally in this browser. Clearing browser data may permanently delete your conversations. Export important conversations to keep a backup.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="ai-main">
+      <div class="chat-header">
+        <div class="chat-header-left">
+          <span id="chatHeaderTitle" class="chat-title-display">New Research Chat</span>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="btn-sm" onclick="AriaApp.exportCurrent('json')" title="Export current chat as JSON">⬇ JSON</button>
+          <button type="button" class="btn-sm" onclick="AriaApp.exportCurrent('txt')" title="Export current chat as TXT">⬇ TXT</button>
+        </div>
+      </div>
+
+      <div id="chatScroll" class="chat-scroll">
+        <div class="chat-container">
+          <!-- Welcome Screen -->
+          <section id="welcomeScreen" class="welcome-screen">
+            <div class="welcome-logo">✨</div>
+            <div class="welcome-greeting">Hello! I'm Aria.</div>
+            <h1 class="welcome-heading">Your AI Financial Research Assistant</h1>
+            <p class="welcome-desc">
+              Ask me anything about mutual funds, investment strategies, financial markets, portfolio analytics, and financial research.
+            </p>
+            <div id="welcomePromptGrid" class="prompt-grid"></div>
+          </section>
+
+          <div style="text-align:center; margin-bottom:12px;">
+            <button type="button" id="btnLoadMore" class="btn-sm" style="display:none; margin:0 auto;" onclick="AriaApp.loadEarlierMessages()">
+              Load earlier messages
+            </button>
+          </div>
+
+          <div id="messageList" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Fixed-Bottom Composer -->
+      <div class="composer-dock">
+        <div class="composer-box">
+          <div id="attachmentPreview" class="composer-attachment-preview">
+            <img id="attachmentThumb" src="" alt="Preview">
+            <span id="attachmentName" style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
+            <button type="button" class="btn-sm" onclick="AriaApp.clearImage()">✕</button>
+          </div>
+
+          <div class="composer-row">
+            <input type="file" id="imageUploadInput" accept="image/*" style="display:none;" onchange="AriaApp.handleImageSelect(event)">
+            <button type="button" class="composer-btn" onclick="AriaApp.triggerImageUpload()" title="Attach financial screenshot or document">📎</button>
+            <textarea id="composerInput" class="composer-textarea" rows="1" placeholder="Ask Aria about mutual funds, SIP returns, portfolio risk, or market trends..."></textarea>
+            <button type="button" class="composer-btn" onclick="AriaApp.handleVoicePlaceholder()" title="Voice input (coming soon)">🎙️</button>
+            <button type="button" id="btnSend" class="composer-btn composer-send" onclick="AriaApp.sendMessage()" disabled title="Send message (Enter)">➤</button>
+            <button type="button" id="btnStop" class="composer-btn composer-stop" onclick="AriaApp.stopGenerating()" style="display:none;" title="Stop generating">■ Stop</button>
+          </div>
+        </div>
+        <div class="composer-hint">
+          Enter to send · Shift + Enter for new line · Aria distinguishes verified AMFI data from illustrative estimates.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Rename Modal -->
+  <div id="renameModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>Rename Conversation</span>
+        <button type="button" class="btn-sm" onclick="AriaApp.closeModal('renameModal')">✕</button>
+      </div>
+      <input type="text" id="renameInput" class="sidebar-search" placeholder="Enter conversation title..." onkeydown="if(event.key==='Enter') AriaApp.confirmRename()">
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" onclick="AriaApp.closeModal('renameModal')">Cancel</button>
+        <button type="button" class="btn-primary" onclick="AriaApp.confirmRename()">Save Title</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>Delete Conversation?</span>
+        <button type="button" class="btn-sm" onclick="AriaApp.closeModal('deleteModal')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
+        This will permanently remove the conversation and all its messages from this browser's IndexedDB storage. This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" onclick="AriaApp.closeModal('deleteModal')">Cancel</button>
+        <button type="button" class="btn-danger" onclick="AriaApp.confirmDelete()">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Export/Import Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>Aria Settings & Local Backup</span>
+        <button type="button" class="btn-sm" onclick="AriaApp.closeModal('settingsModal')">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted);">EXPORT & IMPORT HISTORY</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-sm" onclick="AriaApp.exportAll('json')">⬇ Export All (JSON)</button>
+          <button type="button" class="btn-sm" onclick="AriaApp.exportAll('txt')">⬇ Export All (TXT)</button>
+          <button type="button" class="btn-primary" onclick="AriaApp.triggerImport()">⬆ Import JSON</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" onchange="AriaApp.handleImportFile(event)">
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted);">LOCAL STORAGE & PRIVACY</div>
+        <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">
+          Conversations are stored locally in your browser's IndexedDB (<code>AriaAssistantDB</code>). They are not synced across devices or backed up to an external cloud database.
+        </p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" onclick="AriaApp.closeModal('settingsModal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <script src="/static/js/ai/indexedDBService.js?v=3"></script>
+  <script src="/static/js/ai/conversationStorageService.js?v=3"></script>
+  <script src="/static/js/ai/aiAssistantService.js?v=3"></script>
+  <script src="/static/js/ai/aiAssistantApp.js?v=3"></script>
+</body>
+</html>

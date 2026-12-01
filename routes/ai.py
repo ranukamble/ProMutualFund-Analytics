@@ -1,9 +1,14 @@
 import os
 import json
 import platform
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, Response, stream_with_context
 from core.extensions import require_api_key
-from services.ai_advisor import ai_chat_completion, AI_INTERVIEWER_PREAMBLE
+from services.ai_advisor import (
+    ai_chat_completion,
+    ai_research_completion,
+    ai_research_stream,
+    AI_INTERVIEWER_PREAMBLE,
+)
 
 ai_bp = Blueprint('ai', __name__)
 
@@ -15,6 +20,45 @@ def ai_chat():
     chat_history = data.get('history', [])
     result = ai_chat_completion(message, chat_history)
     return jsonify(result)
+
+
+@ai_bp.route('/api/ai/assistant/chat', methods=['POST'])
+@require_api_key
+def ai_assistant_chat():
+    data = request.get_json(silent=True) or {}
+    message = str(data.get('message', '') or '').strip()
+    if not message:
+        return jsonify({'success': False, 'error': 'Message cannot be empty.'}), 400
+    if len(message) > 8000:
+        return jsonify({'success': False, 'error': 'Message exceeds maximum length (8000 chars).'}), 400
+    chat_history = data.get('history', [])
+    if not isinstance(chat_history, list):
+        chat_history = []
+    result = ai_research_completion(message, chat_history)
+    return jsonify(result)
+
+
+@ai_bp.route('/api/ai/assistant/stream', methods=['POST'])
+@require_api_key
+def ai_assistant_stream():
+    data = request.get_json(silent=True) or {}
+    message = str(data.get('message', '') or '').strip()
+    if not message:
+        return jsonify({'success': False, 'error': 'Message cannot be empty.'}), 400
+    if len(message) > 8000:
+        return jsonify({'success': False, 'error': 'Message exceeds maximum length (8000 chars).'}), 400
+    chat_history = data.get('history', [])
+    if not isinstance(chat_history, list):
+        chat_history = []
+
+    return Response(
+        stream_with_context(ai_research_stream(message, chat_history)),
+        mimetype='text/event-stream',
+        headers={
+            'Cache-Control': 'no-cache',
+            'X-Accel-Buffering': 'no'
+        }
+    )
 
 @ai_bp.route('/api/ai/chat/image', methods=['POST'])
 @require_api_key

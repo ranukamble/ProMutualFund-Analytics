@@ -64,3 +64,17 @@ def verify_page(code=None):
         response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
         return response
     return "Verification template not found", 404
+
+
+@views_bp.route('/ai-assistant')
+def ai_assistant_page():
+    template_path = os.path.join(current_app.root_path, 'templates', 'ai_assistant.html')
+    if os.path.exists(template_path):
+        with open(template_path, 'r', encoding='utf-8') as f:
+            html_content = f.read()
+        response = Response(html_content, mimetype='text/html')
+        response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
+        response.headers['Pragma'] = 'no-cache'
+        response.headers['Expires'] = '0'
+        return response
+    return "AI Assistant template not found", 404
