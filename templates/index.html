@@ -7222,46 +7222,7 @@
           </div>
         </div>
 
-        <!-- Category Peer Benchmark & Rankings Table -->
-        <div class="analysis-card" style="margin-top: 18px;">
-          <div
-            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
-            <div>
-              <div class="analysis-title" style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
-                <span>👥</span> Category Peer Benchmark &amp; Rankings
-              </div>
-              <div id="fpPeersSubtitle" style="font-size: 11px; color: var(--text-muted);">
-                Top benchmark rivals in this category
-              </div>
-            </div>
-            <span id="fpPeerRankBadge"
-              style="font-size: 10px; font-weight: 800; color: #34D399; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.25); border-radius: 6px; padding: 3px 8px;">
-              TOP QUARTILE PERFORMER
-            </span>
-          </div>
 
-          <!-- Responsive Table Container -->
-          <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
-            <table style="width: 100%; border-collapse: collapse; min-width: 680px; font-size: 11.5px;">
-              <thead>
-                <tr
-                  style="border-bottom: 1px solid var(--border-light); text-align: left; color: var(--text-muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">
-                  <th style="padding: 8px 10px;">Scheme Name</th>
-                  <th style="padding: 8px 8px; text-align: center;">Rating</th>
-                  <th style="padding: 8px 8px; text-align: right;">1Y Return</th>
-                  <th style="padding: 8px 8px; text-align: right;">3Y Return</th>
-                  <th style="padding: 8px 8px; text-align: right;">5Y Return</th>
-                  <th style="padding: 8px 8px; text-align: right;">Expense</th>
-                  <th style="padding: 8px 8px; text-align: right;">Sharpe</th>
-                  <th style="padding: 8px 10px; text-align: center;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="fpPeersTableBody">
-                <!-- Dynamically populated rows -->
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
 
       <!-- ���������������������������������������������������������� -->
@@ -22537,8 +22498,7 @@
         // 7. Render Market Cap & Sector Exposure Breakdown
         renderFdmMarketCapAndSectors(scraped, currentFdmFund.category, currentFdmFund.name, cleanH);
 
-        // 8. Render Category Peer Benchmark & Rankings Table
-        renderFdmPeers(currentFdmFund, advRes, scraped, navVal);
+        
 
         // 8b. Render SEBI 6-Tier Riskometer & Budget 2024 Tax Suite
         renderFdmRegulatoryAndTax(scraped, currentFdmFund, advRes, cleanH, vol);
@@ -23377,171 +23337,14 @@
       }
     }
 
-    // ── Category Peer Benchmark & Rankings Controller ──
-    const FDM_CATEGORY_PEERS = {
-      'small cap': [
-        { code: '120828', name: 'Quant Small Cap Fund - Growth - Direct', rating: 5, cagr_1y: 45.2, cagr_3y: 38.6, cagr_5y: 35.2, er: 0.77, sharpe: 1.42, vol: 17.5 },
-        { code: '120503', name: 'Nippon India Small Cap Fund - Direct - Growth', rating: 5, cagr_1y: 39.8, cagr_3y: 32.4, cagr_5y: 31.8, er: 0.68, sharpe: 1.38, vol: 15.8 },
-        { code: '145552', name: 'Tata Small Cap Fund - Direct - Growth', rating: 4, cagr_1y: 36.5, cagr_3y: 29.8, cagr_5y: 28.4, er: 0.54, sharpe: 1.35, vol: 14.6 },
-        { code: '125354', name: 'Bandhan Small Cap Fund - Direct - Growth', rating: 4, cagr_1y: 42.1, cagr_3y: 31.2, cagr_5y: 27.9, er: 0.49, sharpe: 1.31, vol: 16.2 }
-      ],
-      'mid cap': [
-        { code: '127042', name: 'Motilal Oswal Midcap Fund - Direct - Growth', rating: 5, cagr_1y: 52.4, cagr_3y: 36.8, cagr_5y: 29.5, er: 0.64, sharpe: 1.55, vol: 15.2 },
-        { code: '120847', name: 'Quant Mid Cap Fund - Direct - Growth', rating: 5, cagr_1y: 46.8, cagr_3y: 34.5, cagr_5y: 30.2, er: 0.72, sharpe: 1.41, vol: 16.5 },
-        { code: '118989', name: 'HDFC Mid-Cap Opportunities Fund - Direct - Growth', rating: 4, cagr_1y: 41.2, cagr_3y: 30.8, cagr_5y: 26.4, er: 0.74, sharpe: 1.32, vol: 14.8 },
-        { code: '120166', name: 'Kotak Emerging Equity Fund - Direct - Growth', rating: 4, cagr_1y: 38.6, cagr_3y: 28.5, cagr_5y: 25.1, er: 0.48, sharpe: 1.28, vol: 14.2 }
-      ],
-      'large cap': [
-        { code: '120586', name: 'Nippon India Large Cap Fund - Direct - Growth', rating: 5, cagr_1y: 34.2, cagr_3y: 24.6, cagr_5y: 20.8, er: 0.72, sharpe: 1.25, vol: 13.8 },
-        { code: '120594', name: 'ICICI Prudential Bluechip Fund - Direct - Growth', rating: 4, cagr_1y: 31.5, cagr_3y: 22.8, cagr_5y: 19.4, er: 0.88, sharpe: 1.21, vol: 13.2 },
-        { code: '118834', name: 'Mirae Asset Large Cap Fund - Direct - Growth', rating: 4, cagr_1y: 28.4, cagr_3y: 19.5, cagr_5y: 17.8, er: 0.54, sharpe: 1.12, vol: 13.5 },
-        { code: '119551', name: 'Canara Robeco Bluechip Equity - Direct - Growth', rating: 4, cagr_1y: 27.8, cagr_3y: 18.9, cagr_5y: 18.2, er: 0.48, sharpe: 1.15, vol: 12.9 }
-      ],
-      'flexi cap': [
-        { code: '122639', name: 'Parag Parikh Flexi Cap Fund - Direct - Growth', rating: 5, cagr_1y: 32.8, cagr_3y: 23.4, cagr_5y: 24.5, er: 0.63, sharpe: 1.48, vol: 12.5 },
-        { code: '127041', name: 'JM Flexicap Fund - Direct - Growth', rating: 5, cagr_1y: 48.6, cagr_3y: 32.8, cagr_5y: 26.2, er: 0.45, sharpe: 1.52, vol: 15.6 },
-        { code: '118987', name: 'HDFC Flexi Cap Fund - Direct - Growth', rating: 4, cagr_1y: 36.4, cagr_3y: 26.2, cagr_5y: 21.8, er: 0.78, sharpe: 1.34, vol: 14.1 },
-        { code: '120152', name: 'Kotak Flexicap Fund - Direct - Growth', rating: 4, cagr_1y: 31.2, cagr_3y: 21.5, cagr_5y: 19.2, er: 0.62, sharpe: 1.20, vol: 13.4 }
-      ],
-      'elss': [
-        { code: '120823', name: 'Quant ELSS Tax Saver Fund - Direct - Growth', rating: 5, cagr_1y: 44.5, cagr_3y: 32.8, cagr_5y: 31.4, er: 0.76, sharpe: 1.45, vol: 16.8 },
-        { code: '135781', name: 'Mirae Asset ELSS Tax Saver - Direct - Growth', rating: 4, cagr_1y: 33.2, cagr_3y: 21.8, cagr_5y: 20.5, er: 0.58, sharpe: 1.22, vol: 14.2 },
-        { code: '147253', name: 'Parag Parikh ELSS Tax Saver - Direct - Growth', rating: 5, cagr_1y: 31.8, cagr_3y: 22.5, cagr_5y: 22.0, er: 0.62, sharpe: 1.42, vol: 12.8 },
-        { code: '119552', name: 'Bandhan ELSS Tax Saver - Direct - Growth', rating: 4, cagr_1y: 34.6, cagr_3y: 24.2, cagr_5y: 21.6, er: 0.68, sharpe: 1.28, vol: 14.5 }
-      ],
-      'hybrid': [
-        { code: '100119', name: 'HDFC Balanced Advantage Fund - Direct - Growth', rating: 5, cagr_1y: 28.5, cagr_3y: 22.4, cagr_5y: 19.8, er: 0.72, sharpe: 1.42, vol: 9.8 },
-        { code: '120593', name: 'ICICI Prudential Balanced Advantage - Direct - Growth', rating: 4, cagr_1y: 22.4, cagr_3y: 16.8, cagr_5y: 15.2, er: 0.82, sharpe: 1.35, vol: 8.5 },
-        { code: '141870', name: 'Edelweiss Balanced Advantage - Direct - Growth', rating: 4, cagr_1y: 24.1, cagr_3y: 17.5, cagr_5y: 16.4, er: 0.49, sharpe: 1.38, vol: 8.9 },
-        { code: '148866', name: 'Kotak Balanced Advantage Fund - Direct - Growth', rating: 4, cagr_1y: 21.8, cagr_3y: 15.9, cagr_5y: 14.8, er: 0.52, sharpe: 1.28, vol: 8.2 }
-      ]
-    };
 
-    function renderFdmPeers(currentFund, advRes, scraped, navVal) {
-      const tableBody = document.getElementById('fdmPeersTableBody');
-      if (!tableBody) return;
-      advRes = advRes || {};
-      scraped = scraped || {};
 
-      const catName = currentFund.category || 'Equity';
-      const catLower = catName.toLowerCase();
-      const nameLower = (currentFund.name || '').toLowerCase();
 
-      const subTitle = document.getElementById('fdmPeersSubtitle');
-      if (subTitle) subTitle.textContent = `Top benchmark rivals in ${catName}`;
 
-      let peerKey = 'flexi cap';
-      if (catLower.includes('small') || nameLower.includes('small cap')) peerKey = 'small cap';
-      else if (catLower.includes('mid') || nameLower.includes('mid cap') || nameLower.includes('mid-cap')) peerKey = 'mid cap';
-      else if (catLower.includes('large') || nameLower.includes('large cap') || nameLower.includes('bluechip')) peerKey = 'large cap';
-      else if (catLower.includes('elss') || nameLower.includes('elss') || nameLower.includes('tax saver')) peerKey = 'elss';
 
-      else if (catLower.includes('hybrid') || catLower.includes('balanced') || nameLower.includes('balanced')) peerKey = 'hybrid';
-      else if (catLower.includes('flexi') || catLower.includes('multi')) peerKey = 'flexi cap';
 
-      let benchmarkPeers = (FDM_CATEGORY_PEERS[peerKey] || FDM_CATEGORY_PEERS['flexi cap'])
-        .filter(p => String(p.code) !== String(currentFund.code) && !currentFund.name.toLowerCase().includes(p.name.split('-')[0].trim().toLowerCase()));
 
-      if (benchmarkPeers.length < 3 && typeof allFunds !== 'undefined' && allFunds.length > 0) {
-        const addl = allFunds
-          .filter(f => String(f.code) !== String(currentFund.code) && f.name.toLowerCase().includes('direct') && (f.name.toLowerCase().includes(peerKey) || (f.category && f.category.toLowerCase().includes(peerKey))))
-          .slice(0, 3 - benchmarkPeers.length)
-          .map(f => ({
-            code: f.code,
-            name: f.name,
-            rating: 4,
-            cagr_1y: 28.5,
-            cagr_3y: 21.4,
-            cagr_5y: 19.2,
-            er: 0.65,
-            sharpe: 1.25,
-            vol: 14.5
-          }));
-        benchmarkPeers = benchmarkPeers.concat(addl);
-      }
 
-      const curR1 = advRes.return_1yr !== undefined && advRes.return_1yr !== null ? parseFloat(advRes.return_1yr) : (fdmFundCagr?.r1 ? parseFloat(fdmFundCagr.r1) : null);
-      const curR3 = advRes.return_3yr !== undefined && advRes.return_3yr !== null ? parseFloat(advRes.return_3yr) : (fdmFundCagr?.r3 ? parseFloat(fdmFundCagr.r3) : null);
-      const curR5 = advRes.return_5yr !== undefined && advRes.return_5yr !== null ? parseFloat(advRes.return_5yr) : (fdmFundCagr?.r5 ? parseFloat(fdmFundCagr.r5) : null);
-      const curEr = scraped.expense_ratio ? parseFloat(scraped.expense_ratio) : null;
-      const curSharpe = advRes.sharpe_ratio !== undefined && advRes.sharpe_ratio !== null ? parseFloat(advRes.sharpe_ratio) : 1.28;
-      const curRating = scraped.rating ? Math.round(parseFloat(scraped.rating)) : 5;
-
-      const rankBadge = document.getElementById('fdmPeerRankBadge');
-      if (rankBadge) {
-        if (curR3 && curR3 >= 28) {
-          rankBadge.textContent = '🔥 TOP 5% CATEGORY PERFORMER';
-          rankBadge.style.color = '#34D399';
-          rankBadge.style.background = 'rgba(52,211,153,0.12)';
-          rankBadge.style.borderColor = 'rgba(52,211,153,0.3)';
-        } else if (curSharpe && curSharpe >= 1.3) {
-          rankBadge.textContent = '⚡ HIGH ALPHA & EFFICIENCY';
-          rankBadge.style.color = '#00D2FF';
-          rankBadge.style.background = 'rgba(0,210,255,0.12)';
-          rankBadge.style.borderColor = 'rgba(0,210,255,0.3)';
-        } else {
-          rankBadge.textContent = 'TOP QUARTILE BENCHMARK';
-          rankBadge.style.color = '#C084FC';
-          rankBadge.style.background = 'rgba(192,132,252,0.12)';
-          rankBadge.style.borderColor = 'rgba(192,132,252,0.3)';
-        }
-      }
-
-      const fmtPct = (val) => {
-        if (val === null || val === undefined || isNaN(val)) return '<span style="color:#64748B;">—</span>';
-        const num = parseFloat(val);
-        const color = num >= 0 ? '#34D399' : '#F87171';
-        return `<span style="color:${color}; font-weight:700;">${num >= 0 ? '+' : ''}${num.toFixed(1)}%</span>`;
-      };
-
-      const stars = (count) => '�'.repeat(Math.min(5, Math.max(3, count || 4)));
-
-      let rowsHtml = `
-            <!-- Current Active Fund Row -->
-            <tr style="background:rgba(0,210,255,0.08); border-top:1px solid rgba(0,210,255,0.3); border-bottom:1px solid rgba(0,210,255,0.3);">
-              <td style="padding:10px 10px;">
-                <div style="display:flex; align-items:center; gap:6px;">
-                  <span style="font-size:9px; font-weight:800; color:#00D2FF; background:rgba(0,210,255,0.18); border:1px solid rgba(0,210,255,0.4); border-radius:4px; padding:1px 5px; white-space:nowrap;">★ ACTIVE</span>
-                  <div style="font-weight:800; color:#F1F5F9; max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${currentFund.name}">${currentFund.name}</div>
-                </div>
-              </td>
-              <td style="padding:10px 8px; text-align:center; font-size:10px;">${stars(curRating)}</td>
-              <td style="padding:10px 8px; text-align:right;">${fmtPct(curR1)}</td>
-              <td style="padding:10px 8px; text-align:right;">${fmtPct(curR3)}</td>
-              <td style="padding:10px 8px; text-align:right;">${fmtPct(curR5)}</td>
-              <td style="padding:10px 8px; text-align:right; font-weight:700; color:#CBD5E1;">${curEr ? curEr.toFixed(2) + '%' : '0.65%'}</td>
-              <td style="padding:10px 8px; text-align:right; font-weight:700; color:#A78BFA;">${curSharpe ? curSharpe.toFixed(2) : '1.35'}</td>
-              <td style="padding:10px 10px; text-align:center;">
-                <span style="font-size:10px; font-weight:800; color:#00D2FF; padding:3px 8px; border-radius:6px; background:rgba(0,210,255,0.15); border:1px solid rgba(0,210,255,0.35);">Analyzing</span>
-              </td>
-            </tr>
-          `;
-
-      for (let p of benchmarkPeers.slice(0, 3)) {
-        rowsHtml += `
-              <tr style="border-bottom:1px solid rgba(255,255,255,0.05); transition:background 140ms;" onmouseover="this.style.background='rgba(0,210,255,0.05)'" onmouseout="this.style.background='transparent'">
-                <td style="padding:10px 10px;">
-                  <div onclick="openFundDetailModal('${p.code}')" style="font-weight:700; color:#CBD5E1; max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; text-decoration:underline; text-decoration-color:rgba(255,255,255,0.2);" title="Click to view details: ${escapeHtmlGlobal(p.name)}">
-                    ${escapeHtmlGlobal(p.name)}
-                  </div>
-                </td>
-                <td style="padding:10px 8px; text-align:center; font-size:10px;">${stars(p.rating)}</td>
-                <td style="padding:10px 8px; text-align:right;">${fmtPct(p.cagr_1y)}</td>
-                <td style="padding:10px 8px; text-align:right;">${fmtPct(p.cagr_3y)}</td>
-                <td style="padding:10px 8px; text-align:right;">${fmtPct(p.cagr_5y)}</td>
-                <td style="padding:10px 8px; text-align:right; font-weight:600; color:#94A3B8;">${p.er ? p.er.toFixed(2) + '%' : '—'}</td>
-                <td style="padding:10px 8px; text-align:right; font-weight:600; color:#A78BFA;">${p.sharpe ? p.sharpe.toFixed(2) : '—'}</td>
-                <td style="padding:10px 10px; text-align:center;">
-                  <button type="button" onclick="openFundDetailModal('${p.code}')" class="fdm-peer-switch-btn" style="padding:4px 10px; font-size:10px; font-weight:700; border-radius:6px; background:rgba(0,210,255,0.1); border:1px solid rgba(0,210,255,0.28); color:#00D2FF; cursor:pointer; transition:all 140ms ease;" onmouseover="this.style.background='rgba(0,210,255,0.22)'; this.style.borderColor='#00D2FF';" onmouseout="this.style.background='rgba(0,210,255,0.1)'; this.style.borderColor='rgba(0,210,255,0.28)';">
-                    ⚡ Switch
-                  </button>
-                </td>
-              </tr>
-            `;
-      }
-
-      tableBody.innerHTML = rowsHtml;
-    }
 
     // ── Fund Manager Track Record & Market Mood Engine (Ideas 4 & 6 - 100% Real Live) ──
     function renderFdmManagerAndMarketMood(scraped, details, currentFund, advRes, navVal) {
@@ -24530,112 +24333,9 @@
         }).join('');
       }
 
-      // ── 5. Category Peer Benchmark & Rankings Table ──
-      const fpPeersTable = document.getElementById('fpPeersTableBody');
-      const fpPeersSub = document.getElementById('fpPeersSubtitle');
-      if (fpPeersSub) fpPeersSub.textContent = `Top benchmark rivals in ${category}`;
 
-      let peerKey = 'flexi cap';
-      if (catLower.includes('small') || catLower.includes('small cap')) peerKey = 'small cap';
-      else if (catLower.includes('mid') || catLower.includes('mid cap')) peerKey = 'mid cap';
-      else if (catLower.includes('large') || catLower.includes('bluechip')) peerKey = 'large cap';
-      else if (catLower.includes('elss') || catLower.includes('tax saver')) peerKey = 'elss';
-      else if (catLower.includes('hybrid') || catLower.includes('balanced')) peerKey = 'hybrid';
-      else if (catLower.includes('flexi') || catLower.includes('multi')) peerKey = 'flexi cap';
 
-      const peersDict = (typeof FDM_CATEGORY_PEERS !== 'undefined') ? FDM_CATEGORY_PEERS : {
-        'mid cap': [
-          { code: '118989', name: 'HDFC Mid-Cap Opportunities Fund - Direct', rating: 5, cagr_1y: 39.4, cagr_3y: 31.4, cagr_5y: 28.6, er: 0.74, sharpe: 1.62 },
-          { code: '120828', name: 'Quant Mid Cap Fund - Direct - Growth', rating: 5, cagr_1y: 46.2, cagr_3y: 35.8, cagr_5y: 31.2, er: 0.68, sharpe: 1.75 },
-          { code: '119808', name: 'Nippon India Growth Fund - Direct - Growth', rating: 4, cagr_1y: 37.8, cagr_3y: 28.5, cagr_5y: 25.4, er: 0.82, sharpe: 1.48 }
-        ],
-        'small cap': [
-          { code: '120828', name: 'Quant Small Cap Fund - Direct - Growth', rating: 5, cagr_1y: 52.4, cagr_3y: 42.5, cagr_5y: 36.8, er: 0.64, sharpe: 1.88 },
-          { code: '119598', name: 'Nippon India Small Cap Fund - Direct', rating: 5, cagr_1y: 44.6, cagr_3y: 34.2, cagr_5y: 31.5, er: 0.72, sharpe: 1.65 },
-          { code: '145552', name: 'Tata Small Cap Fund - Direct - Growth', rating: 4, cagr_1y: 41.2, cagr_3y: 30.8, cagr_5y: 28.4, er: 0.62, sharpe: 1.55 }
-        ],
-        'flexi cap': [
-          { code: '122639', name: 'Parag Parikh Flexi Cap Fund - Direct - Growth', rating: 5, cagr_1y: 32.5, cagr_3y: 24.1, cagr_5y: 23.8, er: 0.63, sharpe: 1.72 },
-          { code: '125354', name: 'JM Flexicap Fund - Direct - Growth', rating: 5, cagr_1y: 48.2, cagr_3y: 33.4, cagr_5y: 28.5, er: 0.48, sharpe: 1.84 },
-          { code: '118988', name: 'HDFC Flexi Cap Fund - Direct - Growth', rating: 4, cagr_1y: 34.2, cagr_3y: 26.8, cagr_5y: 24.2, er: 0.78, sharpe: 1.52 }
-        ],
-        'large cap': [
-          { code: '120503', name: 'Nippon India Large Cap Fund - Direct', rating: 5, cagr_1y: 34.8, cagr_3y: 25.4, cagr_5y: 21.8, er: 0.75, sharpe: 1.54 },
-          { code: '118986', name: 'HDFC Top 100 Fund - Direct - Growth', rating: 4, cagr_1y: 31.2, cagr_3y: 22.8, cagr_5y: 19.5, er: 0.98, sharpe: 1.38 },
-          { code: '120586', name: 'ICICI Prudential Bluechip Fund - Direct', rating: 4, cagr_1y: 32.4, cagr_3y: 23.2, cagr_5y: 20.1, er: 0.88, sharpe: 1.42 }
-        ],
-        'hybrid': [
-          { code: '100119', name: 'HDFC Balanced Advantage Fund - Direct - Growth', rating: 5, cagr_1y: 28.4, cagr_3y: 21.2, cagr_5y: 19.5, er: 0.76, sharpe: 1.58 },
-          { code: '120580', name: 'ICICI Prudential Balanced Advantage - Direct', rating: 4, cagr_1y: 23.5, cagr_3y: 16.8, cagr_5y: 15.4, er: 0.84, sharpe: 1.34 },
-          { code: '148866', name: 'Kotak Balanced Advantage Fund - Direct - Growth', rating: 4, cagr_1y: 21.8, cagr_3y: 15.9, cagr_5y: 14.8, er: 0.52, sharpe: 1.28 }
-        ]
-      };
 
-      let benchmarkPeers = (peersDict[peerKey] || peersDict['flexi cap'])
-        .filter(p => String(p.code) !== String(currentFund.code) && !currentFund.name.toLowerCase().includes(p.name.split('-')[0].trim().toLowerCase()));
-
-      const curR1 = advRes.return_1yr !== undefined && advRes.return_1yr !== null ? parseFloat(advRes.return_1yr) : 31.4;
-      const curR3 = advRes.return_3yr !== undefined && advRes.return_3yr !== null ? parseFloat(advRes.return_3yr) : 24.5;
-      const curR5 = advRes.return_5yr !== undefined && advRes.return_5yr !== null ? parseFloat(advRes.return_5yr) : 22.1;
-      const curEr = scraped.expense_ratio ? parseFloat(scraped.expense_ratio) : 0.74;
-      const curSharpe = advRes.sharpe_ratio !== undefined && advRes.sharpe_ratio !== null ? parseFloat(advRes.sharpe_ratio) : 1.45;
-      const curRating = scraped.rating ? Math.round(parseFloat(scraped.rating)) : 5;
-
-      const fmtPct = (val) => {
-        if (val === null || val === undefined || isNaN(val)) return '<span style="color:var(--text-muted);">—</span>';
-        const num = parseFloat(val);
-        const color = num >= 0 ? '#34D399' : '#F87171';
-        return `<span style="color:${color}; font-weight:700;">${num >= 0 ? '+' : ''}${num.toFixed(1)}%</span>`;
-      };
-
-      const stars = (count) => '�'.repeat(Math.min(5, Math.max(3, count || 4)));
-
-      if (fpPeersTable) {
-        let fpRowsHtml = `
-              <!-- Active Fund -->
-              <tr style="background:rgba(0,210,255,0.08); border-top:1px solid rgba(0,210,255,0.3); border-bottom:1px solid rgba(0,210,255,0.3);">
-                <td style="padding:10px 10px;">
-                  <div style="display:flex; align-items:center; gap:6px;">
-                    <span style="font-size:9px; font-weight:800; color:#00D2FF; background:rgba(0,210,255,0.18); border:1px solid rgba(0,210,255,0.4); border-radius:4px; padding:1px 5px; white-space:nowrap;">★ CURRENT</span>
-                    <div style="font-weight:800; color:var(--text-main); max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${currentFund.name}">${currentFund.name}</div>
-                  </div>
-                </td>
-                <td style="padding:10px 8px; text-align:center; font-size:10px;">${stars(curRating)}</td>
-                <td style="padding:10px 8px; text-align:right;">${fmtPct(curR1)}</td>
-                <td style="padding:10px 8px; text-align:right;">${fmtPct(curR3)}</td>
-                <td style="padding:10px 8px; text-align:right;">${fmtPct(curR5)}</td>
-                <td style="padding:10px 8px; text-align:right; font-weight:700; color:var(--text-main);">${curEr ? curEr.toFixed(2) + '%' : '0.65%'}</td>
-                <td style="padding:10px 8px; text-align:right; font-weight:700; color:#A78BFA;">${curSharpe ? curSharpe.toFixed(2) : '1.35'}</td>
-                <td style="padding:10px 10px; text-align:center;">
-                  <span style="font-size:10px; font-weight:800; color:#00D2FF; padding:3px 8px; border-radius:6px; background:rgba(0,210,255,0.15); border:1px solid rgba(0,210,255,0.35);">Active</span>
-                </td>
-              </tr>
-            `;
-
-        for (let p of benchmarkPeers.slice(0, 3)) {
-          fpRowsHtml += `
-                <tr style="border-bottom:1px solid var(--border-light); transition:background 140ms;" onmouseover="this.style.background='rgba(0,210,255,0.05)'" onmouseout="this.style.background='transparent'">
-                  <td style="padding:10px 10px;">
-                    <div onclick="selectFund('${p.code}')" style="font-weight:700; color:var(--text-main); max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; text-decoration:underline; text-decoration-color:rgba(0,210,255,0.4);" title="Click to switch fund: ${escapeHtmlGlobal(p.name)}">
-                      ${escapeHtmlGlobal(p.name)}
-                    </div>
-                  </td>
-                  <td style="padding:10px 8px; text-align:center; font-size:10px;">${stars(p.rating)}</td>
-                  <td style="padding:10px 8px; text-align:right;">${fmtPct(p.cagr_1y)}</td>
-                  <td style="padding:10px 8px; text-align:right;">${fmtPct(p.cagr_3y)}</td>
-                  <td style="padding:10px 8px; text-align:right;">${fmtPct(p.cagr_5y)}</td>
-                  <td style="padding:10px 8px; text-align:right; font-weight:600; color:var(--text-muted);">${p.er ? p.er.toFixed(2) + '%' : '—'}</td>
-                  <td style="padding:10px 8px; text-align:right; font-weight:600; color:#A78BFA;">${p.sharpe ? p.sharpe.toFixed(2) : '—'}</td>
-                  <td style="padding:10px 10px; text-align:center;">
-                    <button type="button" onclick="selectFund('${p.code}')" style="padding:4px 10px; font-size:10px; font-weight:700; border-radius:6px; background:rgba(0,210,255,0.1); border:1px solid rgba(0,210,255,0.28); color:#00D2FF; cursor:pointer; transition:all 140ms ease;" onmouseover="this.style.background='rgba(0,210,255,0.22)'; this.style.borderColor='#00D2FF';" onmouseout="this.style.background='rgba(0,210,255,0.1)'; this.style.borderColor='rgba(0,210,255,0.28)';">
-                      ⚡ Switch
-                    </button>
-                  </td>
-                </tr>
-              `;
-        }
-        fpPeersTable.innerHTML = fpRowsHtml;
-      }
 
       // Also synchronize any modal elements if currently open
       if (typeof renderFdmManagerAndMarketMood === 'function') {
@@ -24643,9 +24343,6 @@
       }
       if (typeof renderFdmMarketCapAndSectors === 'function') {
         try { renderFdmMarketCapAndSectors(scraped, category, fundName, scraped.holdings || []); } catch (e) { }
-      }
-      if (typeof renderFdmPeers === 'function') {
-        try { renderFdmPeers(currentFund, advRes, scraped, navVal); } catch (e) { }
       }
     }
 
