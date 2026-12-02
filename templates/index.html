@@ -4856,13 +4856,6 @@
         align-items: center !important;
       }
 
-      .header-right .live-badge,
-      .header-right .btn-create-portfolio,
-      .header-right button[onclick*="openSavedPortfolios"],
-      .header-right button[onclick*="window.location.href='/'"] {
-        display: none !important;
-      }
-
       .header-right button {
         padding: 6px 10px !important;
         font-size: 11px !important;
@@ -6367,10 +6360,6 @@
         flex: 0 0 auto;
       }
 
-      .btn-header-group {
-        display: none;
-      }
-
       .ws-stream-badge,
       .live-badge {
         padding: 5px 8px;
@@ -6388,11 +6377,11 @@
 
       .btn-logout {
         padding: 8px 10px;
-        font-size: 0;
+        font-size: 12px;
       }
 
       .btn-logout span {
-        font-size: 14px;
+        font-size: 12px;
       }
 
       .sidebar {
@@ -6447,11 +6436,6 @@
         display: none;
       }
 
-      #siteLanguageSelectorContainer,
-      .live-badge {
-        display: none !important;
-      }
-
       .ws-stream-badge {
         border-radius: 8px;
       }
@@ -6460,12 +6444,8 @@
         font-size: 9px;
       }
 
-      .btn-create-portfolio span {
-        display: none;
-      }
-
       .btn-create-portfolio {
-        padding: 9px !important;
+        padding: 9px 12px !important;
       }
 
       .toggle-sidebar-btn,
@@ -6496,6 +6476,127 @@
         display: block;
         overflow-x: auto;
         white-space: nowrap;
+      }
+    }
+
+    /* Toolbar reflow: preserve every label and prevent the header-right rail
+       from compressing controls at mid-size desktop widths. */
+    @media (max-width: 1500px) {
+      .header {
+        height: auto !important;
+        min-height: 68px;
+        flex-wrap: wrap;
+        align-content: center;
+        row-gap: 8px;
+      }
+
+      .header-ticker {
+        display: none !important;
+      }
+
+      .header-right {
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        min-width: 0;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        align-items: center;
+        gap: 6px 8px !important;
+        overflow: visible !important;
+      }
+
+      .header-right>* {
+        flex: 0 0 auto;
+      }
+
+      .btn-header-group {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3px;
+        max-width: 100%;
+      }
+
+      .btn-header-item,
+      .btn-create-portfolio,
+      .btn-logout {
+        min-height: 36px;
+        height: 36px;
+        font-size: 12px !important;
+        white-space: nowrap;
+      }
+
+      .ws-stream-badge,
+      .live-badge {
+        min-height: 36px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        min-height: 60px;
+        height: auto !important;
+        padding: 8px 14px !important;
+        align-items: center;
+      }
+
+      .header-left {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .header-right {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        justify-content: flex-start !important;
+      }
+
+      .btn-header-group {
+        width: 100%;
+      }
+
+      .btn-header-item,
+      .btn-create-portfolio,
+      .btn-logout {
+        min-height: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        padding: 8px 10px !important;
+        row-gap: 6px;
+      }
+
+      .header-right {
+        gap: 6px !important;
+      }
+
+      .btn-header-group {
+        gap: 4px;
+        padding: 2px;
+        row-gap: 4px;
+      }
+
+      .btn-header-group > div {
+        display: none;
+      }
+
+      .btn-header-item {
+        padding: 5px 7px !important;
+        gap: 4px !important;
+        font-size: 11px !important;
+      }
+
+      .btn-header-item,
+      .btn-create-portfolio,
+      .btn-logout,
+      #siteBtnLangDropdown,
+      .ws-stream-badge,
+      .live-badge {
+        min-height: 38px;
       }
     }
   </style>

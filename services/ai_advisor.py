@@ -986,17 +986,28 @@ def build_mf_research_context(message: str) -> dict:
                 code = str(s.get('code'))
                 q, adv = _safe_quote_and_metrics(code)
                 q_quote = q.get('quote', {}) if isinstance(q, dict) else {}
+                q_quote = q_quote if isinstance(q_quote, dict) else {}
+                details = q.get('details', {}) if isinstance(q, dict) else {}
+                details = details if isinstance(details, dict) else {}
+                meta = details.get('meta', {})
+                meta = meta if isinstance(meta, dict) else {}
                 context['overnight_funds'].append({
                     'code': code,
-                    'name': q_quote.get('scheme_name') or s.get('name'),
-                    'amc': q_quote.get('fund_house') or s.get('amc'),
-                    'category': q_quote.get('scheme_category') or s.get('category'),
+                    'name': q_quote.get('scheme_name') or meta.get('scheme_name') or s.get('name'),
+                    'amc': (
+                        q_quote.get('fund_house') or details.get('fund_house')
+                        or meta.get('fund_house') or s.get('amc')
+                    ),
+                    'category': (
+                        q_quote.get('scheme_category') or details.get('scheme_category')
+                        or meta.get('scheme_category') or s.get('category')
+                    ),
                     'nav': q_quote.get('nav'),
                     'last_updated': q_quote.get('last_updated'),
-                    'return_1y': adv.get('cagr_1y') or q_quote.get('return_1y'),
-                    'return_3y': adv.get('cagr_3y') or q_quote.get('return_3y'),
+                    'return_1y': adv.get('return_1yr') if adv.get('return_1yr') is not None else q_quote.get('return_1y'),
+                    'return_3y': adv.get('return_3yr') if adv.get('return_3yr') is not None else q_quote.get('return_3y'),
                     'sharpe': adv.get('sharpe_ratio'),
-                    'std_dev': adv.get('std_dev')
+                    'std_dev': adv.get('volatility')
                 })
         except Exception as e:
             print(f"[Aria Research] Overnight/Liquid lookup error: {e}")
@@ -1010,17 +1021,28 @@ def build_mf_research_context(message: str) -> dict:
                 q, adv = _safe_quote_and_metrics(code)
                 if q or adv:
                     q_quote = q.get('quote', {}) if isinstance(q, dict) else {}
+                    q_quote = q_quote if isinstance(q_quote, dict) else {}
+                    details = q.get('details', {}) if isinstance(q, dict) else {}
+                    details = details if isinstance(details, dict) else {}
+                    meta = details.get('meta', {})
+                    meta = meta if isinstance(meta, dict) else {}
                     context['matched_funds'].append({
                         'code': code,
-                        'name': q_quote.get('scheme_name') or s.get('name'),
-                        'amc': q_quote.get('fund_house') or s.get('amc'),
-                        'category': q_quote.get('scheme_category') or s.get('category'),
+                        'name': q_quote.get('scheme_name') or meta.get('scheme_name') or s.get('name'),
+                        'amc': (
+                            q_quote.get('fund_house') or details.get('fund_house')
+                            or meta.get('fund_house') or s.get('amc')
+                        ),
+                        'category': (
+                            q_quote.get('scheme_category') or details.get('scheme_category')
+                            or meta.get('scheme_category') or s.get('category')
+                        ),
                         'nav': q_quote.get('nav'),
                         'last_updated': q_quote.get('last_updated'),
-                        'cagr_1y': adv.get('cagr_1y'),
-                        'cagr_3y': adv.get('cagr_3y'),
-                        'cagr_5y': adv.get('cagr_5y'),
-                        'std_dev': adv.get('std_dev'),
+                        'cagr_1y': adv.get('return_1yr'),
+                        'cagr_3y': adv.get('return_3yr'),
+                        'cagr_5y': adv.get('return_5yr'),
+                        'std_dev': adv.get('volatility'),
                         'sharpe_ratio': adv.get('sharpe_ratio'),
                         'sortino_ratio': adv.get('sortino_ratio'),
                         'beta': adv.get('beta'),
