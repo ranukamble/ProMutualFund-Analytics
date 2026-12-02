@@ -229,6 +229,11 @@ def get_all_schemes_list():
         try:
             with open(local_path, 'r', encoding='utf-8') as f:
                 schemes_list = json.load(f)
+                for scheme in schemes_list:
+                    scheme['category'] = normalize_scheme_category(
+                        scheme.get('category', ''),
+                        scheme.get('name', ''),
+                    )
                 return schemes_list
         except Exception:
             pass
