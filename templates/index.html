@@ -19326,7 +19326,7 @@
 
         // Future Value math
         const months = years * 12;
-        const monthlyRate = (rate / 100) / 12;
+        const monthlyRate = Math.pow(1 + rate / 100, 1 / 12) - 1;
 
         let fvSip = 0;
         if (totalSip > 0) {
@@ -26542,6 +26542,7 @@
 
       </div>
     </div>
+  </div>
 
     <!-- ���������������������������������������������������������� -->
     <!-- 📱 NATIVE MOBILE BOTTOM NAVIGATION BAR                     -->

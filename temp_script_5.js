@@ -27262,9 +27262,19 @@
         this.initDraggable();
         this.initResizable();
 
+        // Always try to play the video - YouTube player needs to be initialized
         const iframe = document.getElementById('flLiveIframe');
-        if (iframe && (!iframe.src || iframe.src === 'about:blank')) {
-          this.playVideo('5n-1o0_K_98', 'NIFTY & BANK NIFTY LIVE ANALYSIS', 'Market Desk');
+        if (iframe) {
+          // Clear any existing src to ensure fresh load
+          iframe.src = '';
+          // Force reflow to trigger YouTube player load
+          iframe.style.display = 'none';
+          setTimeout(() => {
+            iframe.style.display = 'block';
+            // Set the YouTube embed URL with muted autoplay
+            iframe.src = `https://www.youtube.com/embed/5n-1o0_K_98?autoplay=1&mute=1&playsinline=1&rel=0&controls=1`;
+          }, 100);
+          // Also try to fetch the YouTube feed search results
           this.searchKeyword('share market live hindi');
         }
       },
@@ -27459,10 +27469,15 @@
         const descEl = document.getElementById('flLiveChannelName');
         const popLink = document.getElementById('flLivePopoutLink');
 
-        const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&playsinline=1&rel=0`;
+        const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&rel=0&controls=1`;
         const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
-        if (iframe) iframe.src = embedUrl;
+        if (iframe) {
+          iframe.src = embedUrl;
+          // Force reflow to trigger YouTube player load
+          iframe.style.display = 'none';
+          setTimeout(() => { iframe.style.display = 'block'; }, 100);
+        }
         if (descEl) descEl.textContent = title ? (channel ? `${title} • ${channel}` : title) : `YouTube Video (${videoId})`;
         if (popLink) popLink.href = watchUrl;
       },

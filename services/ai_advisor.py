@@ -6,6 +6,7 @@ import threading
 import platform
 import requests
 from core.extensions import socketio, TASKS
+from services.financial_math import sip_future_value
 
 AI_INTERVIEWER_PREAMBLE = """
 You are Aria, a friendly and professional AI financial advisor 
@@ -864,14 +865,10 @@ def trim_chat_history(chat_history: list, max_turns: int = 12, max_chars: int = 
 
 
 def _compute_sip_projection(monthly_amount: float, years: int, annual_rate_pct: float = 12.0) -> dict:
-    """Exact SIP future value formula: FV = P * [((1 + r)^n - 1) / r] * (1 + r)."""
+    """Project a SIP using the effective annual return and beginning-of-month deposits."""
     months = int(years) * 12
-    r = (annual_rate_pct / 100.0) / 12.0
     total_invested = monthly_amount * months
-    if r <= 0:
-        fv = total_invested
-    else:
-        fv = monthly_amount * (((1 + r) ** months - 1) / r) * (1 + r)
+    fv = sip_future_value(monthly_amount, months, annual_rate_pct)
     est_gains = fv - total_invested
     return {
         'monthly_amount': round(monthly_amount, 2),

@@ -1,4 +1,5 @@
 import numpy as np
+from services.financial_math import sip_future_value
 
 def calculate_portfolio_metrics(funds, allocation, investment_details):
     """
@@ -68,15 +69,12 @@ def calculate_portfolio_metrics(funds, allocation, investment_details):
     horizon_years = float(investment_details.get('horizon', 5))
     expected_return = float(investment_details.get('expected_return', weighted_returns[3] if weighted_returns[3] > 0 else 12))
     
-    months = horizon_years * 12
-    monthly_rate = (expected_return / 100) / 12
+    months = int(round(horizon_years * 12))
     
     # Future Value of SIP
     sip_fv = 0
-    if monthly_rate > 0 and sip > 0:
-        sip_fv = sip * (((1 + monthly_rate)**months - 1) / monthly_rate) * (1 + monthly_rate)
-    elif sip > 0:
-        sip_fv = sip * months
+    if sip > 0:
+        sip_fv = sip_future_value(sip, months, expected_return)
         
     # Future Value of Lumpsum
     lumpsum_fv = 0
