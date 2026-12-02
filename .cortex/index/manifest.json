@@ -1,0 +1,2179 @@
+{
+  "version": 1,
+  "root": "c:\\Users\\v2spl_p5nx879\\Downloads\\mftool-master",
+  "embeddings": "hash",
+  "chunkMode": "symbols",
+  "files": {
+    ".agent-cache/index.json": {
+      "mtimeMs": 1793682886079.3528,
+      "size": 6370447,
+      "chunkIds": []
+    },
+    ".github/FUNDING.yml": {
+      "mtimeMs": 1790415117129.2388,
+      "size": 883,
+      "chunkIds": [
+        "48ddbd15f4f8af10"
+      ]
+    },
+    ".github/workflows/build-apk.yml": {
+      "mtimeMs": 1791883440325.4456,
+      "size": 1954,
+      "chunkIds": [
+        "4bfc70ea16daf1ea"
+      ]
+    },
+    ".github/workflows/codeql-analysis.yml": {
+      "mtimeMs": 1790415117149.8809,
+      "size": 2448,
+      "chunkIds": [
+        "8c99b4558833bfcf"
+      ]
+    },
+    ".readthedocs.yaml": {
+      "mtimeMs": 1790415116985.8955,
+      "size": 449,
+      "chunkIds": [
+        "a2e844fe5e303ace"
+      ]
+    },
+    ".vscode/jarvis-analytics-export-1796121059922.json": {
+      "mtimeMs": 1796121059923.8325,
+      "size": 726,
+      "chunkIds": [
+        "ff6cb2b0eeb4b0e1",
+        "d3446429694449bc",
+        "1f29ec8a7b898c5f",
+        "efe4056c5a4f8ed1",
+        "a6cf59d21b18eebd"
+      ]
+    },
+    ".vscode/jarvis-stats.json": {
+      "mtimeMs": 1796121083065.2622,
+      "size": 991,
+      "chunkIds": [
+        "4222f6e9a8e72564",
+        "44e1acb015cf7942",
+        "d1fea4ed427b6985",
+        "74383c4cfe1bd81e",
+        "66c1a7385e61b7d4",
+        "17f2893728da7dfb"
+      ]
+    },
+    "active_funds.json": {
+      "mtimeMs": 1794475751547.0237,
+      "size": 1615372,
+      "chunkIds": []
+    },
+    "add_ui.py": {
+      "mtimeMs": 1790669899042.7393,
+      "size": 32827,
+      "chunkIds": [
+        "ca29a3f67c76e05f",
+        "4b41bcb2b8648614",
+        "48646ea2bdd561d2",
+        "12aefa34a2c49a69",
+        "80d6eb328f65eaf7",
+        "d1043a71584d9a80"
+      ]
+    },
+    "android/app/src/main/java/com/promutualfund/analytics/MainActivity.kt": {
+      "mtimeMs": 1791877283704.43,
+      "size": 8458,
+      "chunkIds": [
+        "5cff48f7d8fad4b2",
+        "e4d857207ef06f4f",
+        "7e29735a2f6e49c4",
+        "1b487d9a8a36829e"
+      ]
+    },
+    "android/README.md": {
+      "mtimeMs": 1791874371484.5525,
+      "size": 3342,
+      "chunkIds": [
+        "e489423740524606"
+      ]
+    },
+    "app.py": {
+      "mtimeMs": 1794460484871.1042,
+      "size": 1769,
+      "chunkIds": [
+        "51610d2839746f47"
+      ]
+    },
+    "CACHING_GUIDE.md": {
+      "mtimeMs": 1790415117012.1702,
+      "size": 6329,
+      "chunkIds": [
+        "5408123f833b9e62",
+        "e3e7c4b0d0c20936",
+        "e8dce75bbf82d63b",
+        "849a432a565a6702"
+      ]
+    },
+    "check_import.py": {
+      "mtimeMs": 1795847946274.8528,
+      "size": 14,
+      "chunkIds": [
+        "16e391d639d6d1d6"
+      ]
+    },
+    "check_syntax.py": {
+      "mtimeMs": 1792394656943.3435,
+      "size": 4881,
+      "chunkIds": [
+        "9ca201e9b1581bb9",
+        "5d85ea5b6679d33a"
+      ]
+    },
+    "core/config.py": {
+      "mtimeMs": 1795689183063.3594,
+      "size": 2333,
+      "chunkIds": [
+        "2989a57930c3d764"
+      ]
+    },
+    "core/extensions.py": {
+      "mtimeMs": 1794544127611.1853,
+      "size": 3937,
+      "chunkIds": [
+        "cea2bf568caf066d",
+        "d6f53db7c48c9964"
+      ]
+    },
+    "core/__init__.py": {
+      "mtimeMs": 1792554916083.6875,
+      "size": 92,
+      "chunkIds": [
+        "7adb3387070c3ec4"
+      ]
+    },
+    "database.py": {
+      "mtimeMs": 1796108205964.0728,
+      "size": 6641,
+      "chunkIds": [
+        "3247d9377c032a67",
+        "85b73bb62bd1881b",
+        "b0ac7ae30fc3b1a4"
+      ]
+    },
+    "demo.py": {
+      "mtimeMs": 1790416163792.283,
+      "size": 379,
+      "chunkIds": [
+        "9968f57d38bcd184"
+      ]
+    },
+    "docs/conf.py": {
+      "mtimeMs": 1790415117191.2517,
+      "size": 481,
+      "chunkIds": [
+        "589507f657a0ab3f"
+      ]
+    },
+    "docs/_static/css/custom.css": {
+      "mtimeMs": 1790415117263.7178,
+      "size": 1408,
+      "chunkIds": [
+        "f4983286aed15b9d",
+        "81a796ec3636fae5"
+      ]
+    },
+    "fetch_all_40k_funds.py": {
+      "mtimeMs": 1791627705967.4282,
+      "size": 3319,
+      "chunkIds": [
+        "ee1a4bb688515bd9",
+        "07c724faec914fb7"
+      ]
+    },
+    "fix.py": {
+      "mtimeMs": 1791001780214.561,
+      "size": 1844,
+      "chunkIds": [
+        "73c80a7390afb25a"
+      ]
+    },
+    "fix_realtime.py": {
+      "mtimeMs": 1794811218117.0764,
+      "size": 136,
+      "chunkIds": [
+        "f7f1bb71cd7cc3a7"
+      ]
+    },
+    "frontend/AppExample.tsx": {
+      "mtimeMs": 1792556862425.7422,
+      "size": 2273,
+      "chunkIds": [
+        "8d8211f61f411806"
+      ]
+    },
+    "frontend/components/FundLiveVerifier.tsx": {
+      "mtimeMs": 1792556854894.0906,
+      "size": 36048,
+      "chunkIds": [
+        "2d58be0babf697ed",
+        "59347362bfc919b5",
+        "504fa628c9575bef",
+        "8d615e451b5e8a82",
+        "f35833038f32e2a3",
+        "10fae0e633d84ae6",
+        "b79e17264eccc229",
+        "6dfc39edda610d08",
+        "3ee434a0036665d3",
+        "04e316caf878c95e",
+        "64ffb08bc60d7622",
+        "44d90d15889e9432",
+        "4c5efb937d0ffe4f"
+      ]
+    },
+    "frontend/index.ts": {
+      "mtimeMs": 1792556032761.0508,
+      "size": 172,
+      "chunkIds": [
+        "5396148b0bf748d1"
+      ]
+    },
+    "frontend/package-lock.json": {
+      "mtimeMs": 1793425578131.595,
+      "size": 4852,
+      "chunkIds": [
+        "5ce58fd99b230dfc",
+        "1732ad2030b5ebbc",
+        "f2144a36f6256d36",
+        "0c37d286fd407c73",
+        "15fa428daad47999",
+        "c0f11f418cbbdd4a",
+        "bc28fabd7eff418a",
+        "4557f62d6608d7f1",
+        "3697c8f73860fb51",
+        "abd2cd5682f5c384",
+        "f564659a5e9a965a",
+        "e95d350dda4b57c0",
+        "df4ff603e1d3d2e0",
+        "44cb6f2cbfe58053",
+        "4707040d9b61fba2",
+        "5951b1b19ca06d88",
+        "a3927289616291b9",
+        "fe980f457aed3204",
+        "a3473520bee5c558",
+        "f494fbd1f6a1981b",
+        "429c65f5833a649f",
+        "47ea38525dc2c40f",
+        "619c5e976e1b1b2e",
+        "7dee556661cbe555",
+        "b88f9ad0d94664d9",
+        "2df10e8689cd2d40"
+      ]
+    },
+    "frontend/package.json": {
+      "mtimeMs": 1793425578106.1624,
+      "size": 493,
+      "chunkIds": [
+        "0f74cd7aaf16bc0e",
+        "3c98973ce8c244b0",
+        "5edba0e8cd098c3c",
+        "b01b8c904f6b1394"
+      ]
+    },
+    "frontend/tsconfig.json": {
+      "mtimeMs": 1792556811871.9553,
+      "size": 553,
+      "chunkIds": [
+        "44d2baa5447da34a"
+      ]
+    },
+    "frontend/types/declarations.d.ts": {
+      "mtimeMs": 1792556804690.6306,
+      "size": 2196,
+      "chunkIds": [
+        "07993c8f7d1f641e",
+        "8567073ce770b711",
+        "3230751c2dab7d06",
+        "f8b163ea2c343ade",
+        "537313487baf0962",
+        "1df476224aa809b9",
+        "c00cc47e304fe62f",
+        "fceccdb31a40abae",
+        "7c345ca80c552d13",
+        "e983b204ebe14e82",
+        "6609d39a27d0236a",
+        "2e7f495891838580",
+        "98aff328f37a0745"
+      ]
+    },
+    "frontend/types/fund.ts": {
+      "mtimeMs": 1792555985378.3767,
+      "size": 2379,
+      "chunkIds": [
+        "5c9b793f723030bc",
+        "537108249a656eef",
+        "9be8e2d98b8d59e9",
+        "b3aee106901ef78d",
+        "c3a9468fe8354766",
+        "eecfc39b558114e0",
+        "c8d8f803842426dd",
+        "5dbe65982e2f9058"
+      ]
+    },
+    "gen_realtime.py": {
+      "mtimeMs": 1794812180476.7676,
+      "size": 0,
+      "chunkIds": []
+    },
+    "mftool/cache.py": {
+      "mtimeMs": 1793868195891.2456,
+      "size": 7446,
+      "chunkIds": [
+        "b4f5d43f45c3dfae",
+        "f568896e0b81458e",
+        "610a22daac65ee4f",
+        "df80ebd51c08cd8d",
+        "edc03442bcd4ba6b",
+        "c164894042f09784",
+        "6089397e2c5a2837",
+        "f3144e20c0b39b70",
+        "eb7c98792d3240ac",
+        "22892eb1c8f2d6d2",
+        "9f547233293b7167",
+        "c876f1c0ec2ac5d3",
+        "1e2615077b551e60",
+        "5a744f0b2e8535ff",
+        "f0860b0989ee6651",
+        "35d20a14a5c03793",
+        "277190ba21f387e5",
+        "67ac05d291b5e25c",
+        "3b790bfd908de3d2",
+        "eb2a7cc994294284"
+      ]
+    },
+    "mftool/const.json": {
+      "mtimeMs": 1790415117315.3833,
+      "size": 817531,
+      "chunkIds": []
+    },
+    "mftool/mftool.py": {
+      "mtimeMs": 1793868195899.5396,
+      "size": 40168,
+      "chunkIds": [
+        "f685de6714873f1c",
+        "7472655b6c50e6ca",
+        "73a013d3383892aa",
+        "c94eeab61f2d7d0f",
+        "f7ac2e2e3ea8c799",
+        "5769209c5e227db1",
+        "1fe757e3096d7d2c",
+        "f43d011c7a12e8fc",
+        "44010ef45c8171fc",
+        "f9719bc8f856df9e",
+        "c809686d0355a2b7",
+        "85704159e359fec5",
+        "2746f4087695f974",
+        "d0b110341381f384",
+        "2af8189d54adc6ea",
+        "486d58943653fe21",
+        "56f0ae93b3f1b0e7",
+        "1daff63ddc442318",
+        "034309627199bafd",
+        "843d8e6dd46ee94a",
+        "78e7d31726a7bc37",
+        "6756da783e03320b",
+        "839fe8e2c887b987",
+        "be90f932170b794e",
+        "8fcc678fd738e5b4",
+        "75ef5d3a185c8cb5",
+        "7cf6855f52cf2b8b",
+        "d504da1b1e08b070",
+        "b0005d115aaaa6d5",
+        "b6653bf1043af1b8",
+        "041157f6921f0ea1",
+        "fe04f5d5f90c645c",
+        "457f5b8203629726",
+        "fd476977b0421098",
+        "f035d246074a0ff1",
+        "82c31c777cc977be",
+        "6645cf8f15f690c9"
+      ]
+    },
+    "mftool/utils.py": {
+      "mtimeMs": 1790415117337.8345,
+      "size": 1696,
+      "chunkIds": [
+        "7c3c910391c2f97f",
+        "09d360a7292531a6",
+        "0486dca991973b39",
+        "947f5761bdb38fb4",
+        "6c678bfb302e8027",
+        "eae62d5d25675bab",
+        "5600cab9e073371b",
+        "80f8a4a19636302e"
+      ]
+    },
+    "mftool/__init__.py": {
+      "mtimeMs": 1790415117288.5562,
+      "size": 1230,
+      "chunkIds": [
+        "9bb292032ac0e3cd"
+      ]
+    },
+    "nixpacks.toml": {
+      "mtimeMs": 1794226390779.6636,
+      "size": 169,
+      "chunkIds": [
+        "b9586f054aea1ab1"
+      ]
+    },
+    "organize_project.py": {
+      "mtimeMs": 1792407254630.912,
+      "size": 2526,
+      "chunkIds": [
+        "761c1f030bb9fd20",
+        "0630a58345ad1819"
+      ]
+    },
+    "parse_groww.py": {
+      "mtimeMs": 1790657454198.558,
+      "size": 647,
+      "chunkIds": [
+        "aa833e7062481721"
+      ]
+    },
+    "patch_analysis_ui.py": {
+      "mtimeMs": 1791002510680.3762,
+      "size": 4016,
+      "chunkIds": [
+        "f70e8d99b1f6d85f"
+      ]
+    },
+    "patch_chart_tooltips.py": {
+      "mtimeMs": 1791010226323.384,
+      "size": 3016,
+      "chunkIds": [
+        "34b56d8b9df584ad"
+      ]
+    },
+    "patch_donut_legend.py": {
+      "mtimeMs": 1791016144535.215,
+      "size": 3349,
+      "chunkIds": [
+        "dc39205286804710"
+      ]
+    },
+    "patch_generate_ui.py": {
+      "mtimeMs": 1791003542332.8767,
+      "size": 5183,
+      "chunkIds": [
+        "82634bf465b27d76"
+      ]
+    },
+    "patch_js.py": {
+      "mtimeMs": 1791002363691.4092,
+      "size": 2502,
+      "chunkIds": [
+        "da11ba40b73c20ca"
+      ]
+    },
+    "patch_light_overview.py": {
+      "mtimeMs": 1791013263293.3782,
+      "size": 2065,
+      "chunkIds": [
+        "308f472bfee3f9cb"
+      ]
+    },
+    "patch_light_pg.py": {
+      "mtimeMs": 1791013023498.297,
+      "size": 2214,
+      "chunkIds": [
+        "18bf9c8836c084ab"
+      ]
+    },
+    "patch_light_text.py": {
+      "mtimeMs": 1791010562876.155,
+      "size": 4000,
+      "chunkIds": [
+        "7145b22f3b8c2d79"
+      ]
+    },
+    "patch_logo.py": {
+      "mtimeMs": 1791008445231.5146,
+      "size": 864,
+      "chunkIds": [
+        "aa2b5f03ba8d15f1"
+      ]
+    },
+    "patch_projection.py": {
+      "mtimeMs": 1791013940355.5088,
+      "size": 2653,
+      "chunkIds": [
+        "375c0f73f30e0554"
+      ]
+    },
+    "patch_smooth.py": {
+      "mtimeMs": 1791008846045.1377,
+      "size": 3301,
+      "chunkIds": [
+        "595b71f193137a00"
+      ]
+    },
+    "patch_theme.py": {
+      "mtimeMs": 1791007689313.7659,
+      "size": 7352,
+      "chunkIds": [
+        "5292510d4d83e001"
+      ]
+    },
+    "patch_ui.py": {
+      "mtimeMs": 1791002337061.4604,
+      "size": 6230,
+      "chunkIds": [
+        "39f1fafea6f4fce3",
+        "8a2b56171c866387"
+      ]
+    },
+    "portfolio.html": {
+      "mtimeMs": 1791351962029.9836,
+      "size": 7095,
+      "chunkIds": [
+        "d5671537efe2e795",
+        "7e9b8559b5a2ad2f",
+        "3cd52cd1ac6a2800",
+        "9aad388dc9eb5783"
+      ]
+    },
+    "railway.json": {
+      "mtimeMs": 1792822397763.715,
+      "size": 231,
+      "chunkIds": [
+        "6b388572422c19b2",
+        "b0fe680a3092cfca"
+      ]
+    },
+    "README.md": {
+      "mtimeMs": 1792555188907.52,
+      "size": 5336,
+      "chunkIds": [
+        "8d0933d2cbd9b89a",
+        "ca993c2067da59de"
+      ]
+    },
+    "refactor.py": {
+      "mtimeMs": 1791002194674.5386,
+      "size": 1551,
+      "chunkIds": [
+        "8c48a37bb0ccc22f"
+      ]
+    },
+    "routes/ai.py": {
+      "mtimeMs": 1796108891979.9988,
+      "size": 4935,
+      "chunkIds": [
+        "233df7e25000a4d1",
+        "1b27e82cc0c9475e",
+        "72b198a84ac86b77",
+        "f0dc05df435ed00f",
+        "d30b31ba957421a7"
+      ]
+    },
+    "routes/analytics.py": {
+      "mtimeMs": 1795685411098.1506,
+      "size": 3172,
+      "chunkIds": [
+        "b35813631c25e59b",
+        "cf9d2fce4f8cbde0",
+        "dbe3d0ff7812a9b7",
+        "9bbd05bf174ed2b5",
+        "1668f2e2cc63d39b",
+        "733804c118ea082e",
+        "a1ff0d2e9ca43c71",
+        "08a1e501580626ed"
+      ]
+    },
+    "routes/auth.py": {
+      "mtimeMs": 1796108205957.1296,
+      "size": 1408,
+      "chunkIds": [
+        "e947cd7605c4a5cf",
+        "36782c03c3289b23",
+        "9a9fe6d18a8db351",
+        "542b84ab5c5bb0a9",
+        "bc7007482e97df86"
+      ]
+    },
+    "routes/funds.py": {
+      "mtimeMs": 1795001355705.557,
+      "size": 4673,
+      "chunkIds": [
+        "29071f7438958761",
+        "9a392db179b01320",
+        "f8e43fb30336e700",
+        "19ab4a30dc435f8f",
+        "d4955843a40b60e9",
+        "259fdeed81bad0e1",
+        "b21108b017b3528f",
+        "fb294805b25e7464"
+      ]
+    },
+    "routes/market.py": {
+      "mtimeMs": 1794811102836.6648,
+      "size": 8837,
+      "chunkIds": [
+        "3b3874451933afe3",
+        "5bb273a239aa86a1",
+        "9d01e069647850ea",
+        "13bbad561c98ec74",
+        "e070dd0584b3cf48",
+        "a202cf0f81683f47",
+        "a428a1e3439d429e",
+        "f517ebf618150114",
+        "08a97c0c09ca15d0",
+        "15e4cc3b848f4928",
+        "aa543ec1c2e13c6b",
+        "6af7339e180c093a",
+        "083b742fa90443f0",
+        "c2ea4a2d2c63ab10",
+        "3a771e38df8beb92"
+      ]
+    },
+    "routes/portfolio.py": {
+      "mtimeMs": 1795763101549.271,
+      "size": 8820,
+      "chunkIds": [
+        "a07176678a1b1433",
+        "2a7dd0325b6b6863",
+        "d0210fba71b0a50c",
+        "d9727c16905214a3",
+        "06a9473e93176c0a",
+        "ef681c5d3d3bdb82",
+        "b86c274187dee422",
+        "ce30e1c9ce23ea0a",
+        "058be41dd19b1551",
+        "1b5784580eff0acc",
+        "6c2742ce2231d703",
+        "e5336ef68a95e8a6",
+        "d308dad4049cdbd0",
+        "7b3d0cab38444061"
+      ]
+    },
+    "routes/views.py": {
+      "mtimeMs": 1796108893342.5793,
+      "size": 3421,
+      "chunkIds": [
+        "f2d223c44fecb527",
+        "c2b0aec801967700",
+        "0dcd849203d4eee2",
+        "66bf6c5266af65c9",
+        "e043954909973ad3",
+        "003b0afca227c934",
+        "16fab629c45e3b27"
+      ]
+    },
+    "routes/__init__.py": {
+      "mtimeMs": 1792555062990.2622,
+      "size": 51,
+      "chunkIds": [
+        "6dcfb9ab2ccfc51e"
+      ]
+    },
+    "saved_portfolio.json": {
+      "mtimeMs": 1790574709016.3237,
+      "size": 937,
+      "chunkIds": [
+        "f5394a1eda061198",
+        "e7cfc978bdc1933a",
+        "4719b66a95bad803"
+      ]
+    },
+    "saved_portfolios.json": {
+      "mtimeMs": 1794212959792.85,
+      "size": 3244,
+      "chunkIds": [
+        "48cc42b041ce572b",
+        "a4c49e675f434b77",
+        "0b43f18171f4c20e",
+        "7ad90d527f88565e",
+        "77296848b14541fa",
+        "1817973f58c885ff",
+        "ebdaa77a59eea1ad",
+        "8fbf4403a94f4016",
+        "90d21932a0089ffa",
+        "20200d8ab3796bca",
+        "79435ac022d7f322",
+        "9b8d3448cb159a15"
+      ]
+    },
+    "scheme_codes.json": {
+      "mtimeMs": 1790415117101.0256,
+      "size": 3085238,
+      "chunkIds": []
+    },
+    "scratch/check_js.py": {
+      "mtimeMs": 1790587177379.5786,
+      "size": 495,
+      "chunkIds": [
+        "e2e0edc8f0b56984"
+      ]
+    },
+    "scratch/frontend_script.js": {
+      "mtimeMs": 1790575557539.0586,
+      "size": 17442,
+      "chunkIds": [
+        "2f8514a474b4c08c",
+        "c1e1b6fdf0991aaa",
+        "198bb4dca9c5b3eb",
+        "3a5c2aa5ebd9ab66",
+        "65cf35e98d320735",
+        "1a855fee50ebdde5",
+        "b8200227999e92fa",
+        "667284c9b1cf460d",
+        "42f9152b96dabe9a",
+        "1087a2995ed6f394",
+        "f8b0fdd4e247b50a",
+        "b0619752005b7b74",
+        "3f26ae90906e7542",
+        "b871248546717a1d",
+        "1d8a9d6d9c3fa3da",
+        "ce90b1e7249d9df6",
+        "375992b4dbfd8465",
+        "fe4bfa2321635c4b",
+        "311ced90afe4e102",
+        "63b810249062fcf7",
+        "7cac618128bad1bb",
+        "cac2fe28cb042c8d",
+        "4c699e68e31c58af",
+        "f360274306d44a53",
+        "a93d4783c5818060",
+        "6a1676a891c2bfcf",
+        "59c41a5a6be899e7",
+        "192d1e0958b1a1db",
+        "ee9c4839e158d621",
+        "abb3076cd4499862",
+        "69b0569e6e5098b9",
+        "35d6d3ee07f2782b",
+        "6793f25f93a4f558",
+        "61a259fccc71d893",
+        "cd36d311cac63991",
+        "e8f7136aaf09455f",
+        "e0f5eadaf5d73db7",
+        "a31366b9532b5b80",
+        "16b2748c75f1392b"
+      ]
+    },
+    "scratch/test_verifier.py": {
+      "mtimeMs": 1793176578498.6584,
+      "size": 644,
+      "chunkIds": [
+        "82154b0daf905f82"
+      ]
+    },
+    "search_mf.py": {
+      "mtimeMs": 1790592220199.3577,
+      "size": 542,
+      "chunkIds": [
+        "21cdcb0dec0e1750"
+      ]
+    },
+    "services/ai_advisor.py": {
+      "mtimeMs": 1796116598858.0344,
+      "size": 64837,
+      "chunkIds": [
+        "d0ddedfe1f09c505",
+        "ed7e755fc181c376",
+        "86d85286a736cb09",
+        "f0b3b36f892da155",
+        "6d982967c7760beb",
+        "bcca32f52939d103",
+        "7b8ffa566cb2fc47",
+        "d9b50d88abd8463d",
+        "cbaebcc0197c2a0c",
+        "4ce337b1bb1a3e98",
+        "b9fc3bf0eccb8203",
+        "4b64e3c85bed1f70",
+        "8d56eb38b188da98",
+        "f4f049a45001cf49",
+        "b38e3535f67ccd28",
+        "cad8935130712ab9",
+        "2f3bb60833f0d3ec",
+        "b78389ecf0f6f1d1",
+        "8340137d448efc7a",
+        "a36abc50e7d244c9",
+        "2ab6e70b44a2be76",
+        "47ca078917ce086d",
+        "0f6fc0117614ecb9"
+      ]
+    },
+    "services/analytics.py": {
+      "mtimeMs": 1795689183100.975,
+      "size": 27072,
+      "chunkIds": [
+        "b6348f89f135ddb7",
+        "a3f3c78a768d5e21",
+        "75a92f9a880bb848",
+        "92872f1fab291df1",
+        "bdc79470993b6d22",
+        "69fa642b8bdda85e",
+        "c8e74bbfe5464a6b",
+        "4dfdbc110d3d2d5a",
+        "3236e41018ae1d1a",
+        "73647daa6a160b5b",
+        "be9324b2d1497657"
+      ]
+    },
+    "services/market_data.py": {
+      "mtimeMs": 1795689183105.2869,
+      "size": 124164,
+      "chunkIds": [
+        "f629399cf8dafdf8",
+        "f983c3c213eb2dec",
+        "512199fd5f1003ef",
+        "a271f4beabdb6a31",
+        "bec3a77279a5af9e",
+        "588c9d5210ff2e9e",
+        "40f6536045c916e6",
+        "c1a6b8d34858ff14",
+        "a63277cf291e0743",
+        "c422b500e9a93932",
+        "ea9b5ae8d00a6742",
+        "4accff9fb8bd9b43",
+        "03aca1db5bc68ae6",
+        "d062f42c159db035",
+        "96704b26a029a3d3",
+        "c9ffac32c9ca1b00",
+        "f6f49873b018ff70",
+        "d772ad3c2865d077",
+        "074a794fdb1b72c9",
+        "05912d515b4890fe",
+        "bba0cdbbd09e4a62",
+        "3d6a0d13ad4f4555",
+        "5f0e69186a7713a1",
+        "ea0c099600a11c28",
+        "3a40381f20e18553",
+        "8e059ebe860258ab",
+        "0e190950d88d29dc",
+        "aaf11f5c83ed0fcd",
+        "57a82f99ee9ef687",
+        "fcac513efc9759da",
+        "06a8e6ad8afc38f1",
+        "9f9f410427c156a8",
+        "a757226456cce496"
+      ]
+    },
+    "services/portfolio.py": {
+      "mtimeMs": 1792404856907.3333,
+      "size": 4120,
+      "chunkIds": [
+        "bb66ac929fd76ecb"
+      ]
+    },
+    "services/portfolio_builder.py": {
+      "mtimeMs": 1795689183105.2869,
+      "size": 27976,
+      "chunkIds": [
+        "fac7eab0597e2175",
+        "6334f0be78c3180e",
+        "de9cafe005b44479",
+        "cbea2cf7ed281f69",
+        "c386cdb006db61ab",
+        "9e0f11e3dbbe719e",
+        "846585a34a097c56",
+        "7e9e1869f0b6f62f",
+        "9747b4807eee0098",
+        "0cee5f1e54a0f36d",
+        "d6fad77249cfa767",
+        "59e0429fb1f9e957",
+        "97c0a9ec32d5f532",
+        "8c3c9a3278484706",
+        "ad3f07360eac4ec9"
+      ]
+    },
+    "services/portfolio_performance.py": {
+      "mtimeMs": 1795689183112.1733,
+      "size": 11764,
+      "chunkIds": [
+        "921c125c1632dff2",
+        "547cebafb3d3a777",
+        "3584e8d8b19f8982",
+        "c6ffb603867abd1f",
+        "631b6765e9995ce8",
+        "9e59b2df4c134fc9",
+        "3233f42db369f5d4",
+        "ba1144b21ca8f526",
+        "6be9182e7e770db5",
+        "12e4726c5d6d8d64"
+      ]
+    },
+    "services/realtime_fund.py": {
+      "mtimeMs": 1794817419044.417,
+      "size": 6728,
+      "chunkIds": [
+        "21ebd73236e946ee",
+        "44d21347b97eb4e0",
+        "66b12a3108c5ee76",
+        "ce755c5c1c06523b",
+        "0c2bec3b717acb9b",
+        "532dd10b12b76032",
+        "8b3780c95f618633",
+        "5c35b1890d2c9784",
+        "6ad7e23ae72bbf66",
+        "2579d0c4a9ec66f0",
+        "458209fdbdd3d203",
+        "8c90b65f1f33a389"
+      ]
+    },
+    "services/websocket_streamer.py": {
+      "mtimeMs": 1794817272078.0376,
+      "size": 13168,
+      "chunkIds": [
+        "b9ae134ff8240b3e",
+        "cbbe20ff253d3117",
+        "1f908f8e1d2d9533",
+        "4001d765e98cb2d7",
+        "ca035a9fb13a8c87",
+        "dbdc2a158b7ff297",
+        "4e91d56860230bf6",
+        "c4c3ed67576c0da9",
+        "a351f7c116b19925",
+        "b353ffce4d634686",
+        "bb18d560f04301e1",
+        "0bffc6ad31e7f288",
+        "ece2567db16b4c1e"
+      ]
+    },
+    "static/css/ai_assistant.css": {
+      "mtimeMs": 1796109002710.267,
+      "size": 19483,
+      "chunkIds": [
+        "c009e958e78a5fb9",
+        "1d19219fac127810",
+        "396052d4b2b57512",
+        "7d16cef149780e25",
+        "420dbaed1bd14e7d",
+        "14d56e13b36a53d5",
+        "ef98a65da356c972",
+        "ddb6357d21935c0b",
+        "4de0049797f55e60",
+        "c5373709fba0bc11",
+        "16f37adb45efdcbb",
+        "71b98ef7b93a2442",
+        "943050f90f732408",
+        "f0a1dee4cefe1d4c",
+        "e1e835a30f713235",
+        "0125924c88cb1b68",
+        "b0d29eecd8666431",
+        "e1ea5551b78e61ca",
+        "3c07d663a4e1bbe6",
+        "3b6f1f1e50e29e9e",
+        "ca6ca0b2b02d311e",
+        "fe18f094378a27b0",
+        "633836fcc099694b",
+        "ab22e362c9f72a42",
+        "56f1e30fccb90608",
+        "c116bb77bd70572f",
+        "329e1b10ca58acb1",
+        "49cae5b9c442dbb3",
+        "66bde55c26d87e7e",
+        "90f5cc9c27815769",
+        "051e30828c4c1273",
+        "44fcf72a709d11b6",
+        "9662770f3783ed29",
+        "49020cbaf4445b74",
+        "a03240dc14545b9d",
+        "3bcf38cf9265af21",
+        "c9558ba13b525422",
+        "864293cf10b96ed4",
+        "8f93e959fd19b5af",
+        "1333336cc63f4541",
+        "395856317c7d39d9",
+        "418a5bd2bb5708a7",
+        "9bb2bf0028f56d7a",
+        "5bae687a9cd83838",
+        "ecacc35963d60a14",
+        "0220c225f673373f",
+        "22ba3b622b708420",
+        "8ff52391f9e9a371",
+        "e0227094c40544f8",
+        "a9ffa38c6becf27d",
+        "34d77934a888c2e6",
+        "e0c3959f8224ec2d",
+        "1b1ee7f7b06d49c0",
+        "c8f0c6a7a6ecedda",
+        "23433c3b14d78615",
+        "6eeb5335a17f4d01",
+        "309d1864d6f9ba1b",
+        "887790171eefaac9",
+        "41353b2a526a2ddd",
+        "c17786001be09cc0",
+        "08fb9a498f9010a8",
+        "4fa2de28587db927",
+        "daf0a0bce65cef3e",
+        "705b5cb076920931",
+        "a5eb2fbe8ab29fef",
+        "1633573164ef51ec",
+        "da8fd353c5f5c1dc",
+        "ac00546bdc3893c5",
+        "9a6383cf7bb68749",
+        "74aff4c55dca7837",
+        "1a6b82ac90dbc65a",
+        "574d1ab7cd68fb6e",
+        "4e2964051c8ad09d",
+        "1a58af4f20f0ba3b",
+        "8655f98c1ae282c0",
+        "255f71b9f6096711",
+        "0b0bc23aa72747f4",
+        "9c8e1b27b0026920",
+        "1631647aef838054",
+        "f22a1c2a8a8b57b3",
+        "73ef83c078165a90",
+        "38c235f6dc3640e5",
+        "0f2efb2de1975ee2",
+        "bdee252f53d135e4",
+        "d8d16c947d60a9a5",
+        "9085bc04ff7487a6",
+        "b5eeb42e4029319d",
+        "0e916348428831ad",
+        "d1b95d962201644f",
+        "9b150e6e89be7e0e",
+        "4b071e29fc21e28c",
+        "ec0204e320a5746d",
+        "8b13685198b548af",
+        "1f9f2e3292dca716",
+        "8b7592ed30f2ff57",
+        "425ccebadb0a1024",
+        "bca7df29197f5c93",
+        "f3a62dde0b7afcf7",
+        "291aea9fafbef4d6",
+        "618015aeacfefc34",
+        "c1f106194c16fdc7",
+        "3b49b9530e23f493",
+        "88bea883788c5741",
+        "afbab0a1bb53dd89",
+        "130e1eea01083a6c",
+        "8f9c73afb83c81f7",
+        "bc484cfa6483e463",
+        "95de471801f6cb8c",
+        "74c569b92dfc7025",
+        "f8389b0fba1f707f",
+        "65f08b54a450ef3b",
+        "6daec4c650830050",
+        "e1e08229810cfe36",
+        "649b7c82d029cb27",
+        "c8ecae7f31881b4d",
+        "9ec595b64f080644",
+        "39c3e5caf8f2a80d",
+        "47cda86971fa8395",
+        "36255bcd6e605ac5",
+        "d0dca7e6cd67bf43",
+        "31a349539ad62129",
+        "ab019e60a09b41a9",
+        "511cee76ce18d1bc",
+        "c2b4e6301d57aae2",
+        "99b7dedb4cfc8811",
+        "c7261fada6d43ca4",
+        "16630032a32c83ed",
+        "e72b3d2757becd48"
+      ]
+    },
+    "static/i18n.js": {
+      "mtimeMs": 1792580515584.7593,
+      "size": 27448,
+      "chunkIds": [
+        "d3788fead201f755",
+        "15cd050dcc43d13f",
+        "33d4fe341f841d8f",
+        "90b0b31087861d3e",
+        "5f4ab3ef78c05efc",
+        "7e81a1ccf00b8660",
+        "afc1aa51c667942a",
+        "bfeec44f4cf3cb3c",
+        "549bbcac0391c2f2",
+        "017bd65043857eba",
+        "9eb847449793d5b0",
+        "5f6486fa3c08b36e",
+        "97bdeb6b5fa7440f",
+        "16ce8e29f94c1588",
+        "42d4a3836f8e0f2d",
+        "48d1b6b57671383d",
+        "012b631f83fc7c5a",
+        "a19c0945c323b6e4",
+        "2d5afe26648a7f2b",
+        "8370c6ef989b97e7",
+        "2f9b4e84b0f76f25"
+      ]
+    },
+    "static/js/ai/aiAssistantApp.js": {
+      "mtimeMs": 1796112411434.094,
+      "size": 32028,
+      "chunkIds": [
+        "bb4697810e94e668",
+        "749b25f62bf1a5d8",
+        "07a1d2f1ea8f9886",
+        "2af2d2f9e6e974bf",
+        "10e5750dd6c2a1c2",
+        "3cd9a9968fb5d315",
+        "a97b1a0f42ff345c",
+        "11e4119c62fd829c",
+        "f6807ca592a35695",
+        "9cff958350cc4815",
+        "286d930f1835456d",
+        "ba2e38a2ea9eead6",
+        "65d56a3b0b527a5f",
+        "aa6897a5d2945f5b",
+        "4826214b01413d22",
+        "20005ad03b8293f4",
+        "238846d9e05753e0",
+        "c1d2828ea6f1d39d",
+        "cda16238931d34e8",
+        "01d8f7bb37851fb3",
+        "c638adbe2e345552",
+        "ce6ed8bdfa2b652a",
+        "f2923b804102e360",
+        "2703184b9f56338f",
+        "3654693f4c2d6f48",
+        "81677b78baa23bef",
+        "501b6cb33ff62cdd",
+        "7329a8266e7cde66",
+        "4fec90b03e6bb952",
+        "abfcd43911112484",
+        "eac3e8f904b0e085",
+        "63aa02413542f451",
+        "7f7b2c3029dc8422",
+        "0645a12eabfd3401",
+        "d94ee2ea0c5ee110",
+        "2b01ce26870f165e",
+        "d4273e2a6e960e25",
+        "ee7ce6efc3f29432",
+        "d675583f8494f227",
+        "aa87c440d1c043b4",
+        "c5033b07ead0fb29",
+        "a726113b60497052",
+        "9b99ca229a023e24",
+        "9fe3618f793f9dc5",
+        "abb4f4d12bf6f582",
+        "7d75dc79f7a33f5e",
+        "cf8f7edded251fa8",
+        "0f76091ee536a206",
+        "1579da30759dc109",
+        "57a6a4e459f97b94",
+        "4f4728831b88fa16",
+        "8ed1c5fd263e7c54",
+        "999c07a41be58050",
+        "cfe701a4bb16c17a",
+        "af42a158232dc686",
+        "a340301860b46d00",
+        "48cbc9bffe700aa9",
+        "bacd58b23373f20c",
+        "2cfc0c358c18225e",
+        "2b8cd6ebda73b48e",
+        "2f455f7cb0c22ce8",
+        "5e5ff0e7e1389c6d",
+        "b2fbacabfba091a7",
+        "61702e984adf15ef",
+        "276a1763a54aa6ee",
+        "8e222ee69a9d9ccf",
+        "43ee04f7d9492ec4",
+        "1ee1b79d04d149cc",
+        "9e467b39778e8fce",
+        "ab98e492ed43bc18",
+        "c65135c74e580b0f",
+        "fb0670c53758c664",
+        "bf765b38221267e2",
+        "6e4af46367e0ee70",
+        "5f5917a04c0608a1",
+        "fc92b52739e52e41",
+        "2ef75bd5725ab89e",
+        "90adfc8c211a3bc8",
+        "299dee87bbdbacc0",
+        "bf66641638c3a6fc",
+        "0817ba18debcfdcc",
+        "dfea17e8e4b84c83",
+        "5ab0a40b82366bd7",
+        "6f4f0771bcc7a989",
+        "c32b04db7137bbc9",
+        "546238ddcd001a05",
+        "d507ac3f4a57a519",
+        "ec056e31dc51199d",
+        "098f12bc4eaa6f63",
+        "622d954af13e51cc",
+        "a5f6ba3a12228b4c",
+        "b118cefab2692e8b",
+        "03ed5a89e658ae2d",
+        "ee2d5baa64161d52",
+        "9d50d6ad00e55503",
+        "9e1cf653c291e0f5",
+        "cacfb9163af88b99",
+        "6a21ddc651fc5427",
+        "90ade54860cb1bd2",
+        "f6ad64d179d67239",
+        "a3fcb1a8361f80cc",
+        "e31c443148ce0321"
+      ]
+    },
+    "static/js/ai/aiAssistantService.js": {
+      "mtimeMs": 1796112763240.1511,
+      "size": 3887,
+      "chunkIds": [
+        "03e93b13fc534a1f",
+        "3aa576e60581b73c",
+        "bc8397fb6e66389e",
+        "c9065aaac93dbd1d",
+        "8227f65fc00c67b3",
+        "5d10fc1e63bafa9e",
+        "d3ee4cd0585944e7",
+        "782c1bdb8f3548c9",
+        "95cedb9a668ffb98"
+      ]
+    },
+    "static/js/ai/conversationStorageService.js": {
+      "mtimeMs": 1796108921210.6675,
+      "size": 13469,
+      "chunkIds": [
+        "8ef7279549393dd2",
+        "279636f642bdd159",
+        "583e94356c935ceb",
+        "51c3010b77ebaed8",
+        "69ce87d4061ad4b8",
+        "17b07599db933363",
+        "9ea491d0c1d8505e",
+        "88d746467a9bc11b",
+        "e6b35dca4f90a9db",
+        "85ead4c449a59775",
+        "1351ed29bf7f55a1",
+        "9050faf9ae3e54d7",
+        "0d4191410a15f4a0",
+        "0d5acda5bcc41759",
+        "366d2e5462beffa8",
+        "0309fe1dba009818",
+        "5ecaddca88fe6db7",
+        "34926b1f4d797e27",
+        "460764ca1826440e",
+        "5b4cffecd5bb67fa",
+        "55165fd936ff9344",
+        "4827a935aaa50764",
+        "f6ea41c477d872a4",
+        "5540db44b3290649",
+        "699c0667a065075d",
+        "fef1b26ca700ae61",
+        "afedcd918e277647",
+        "d5180774e43e2c85",
+        "7e233a43e7e3b902",
+        "462670ee178080e5",
+        "5468dea7743a4bed",
+        "672492310d4be4ac",
+        "0d1f74d4e40574be",
+        "a2c08c5625353da7",
+        "ef1fab00c2beb23c",
+        "62cf6aa33a074534"
+      ]
+    },
+    "static/js/ai/indexedDBService.js": {
+      "mtimeMs": 1796108919946.8806,
+      "size": 3878,
+      "chunkIds": [
+        "f403cf22b6a0bede",
+        "dcfb0ea03777b9da",
+        "8ffd266dba3ccd44",
+        "ea9af1cd48e895b1",
+        "9c401e6866bb9755",
+        "faa66e5422111775",
+        "a534a56cd87d3b82",
+        "3891dfb007616523",
+        "fcc89b54297c061f",
+        "6f42230ed52da64c",
+        "9b243f84d091802c",
+        "0a3690743cc73230",
+        "c163f0737d488c5a",
+        "61d148cd79ad6ae1",
+        "9d68c9345d2267ef"
+      ]
+    },
+    "static/websocket_client.js": {
+      "mtimeMs": 1794460689094.1313,
+      "size": 23389,
+      "chunkIds": [
+        "44034a5ac10e3a38",
+        "3fed3fe8432d3edc",
+        "0981c2236b727b10",
+        "224897e5b76ea5f0",
+        "3af47a5ea09d052f",
+        "bd27bbe1111811be",
+        "c3e9495fcbf2e062",
+        "39968d6fa96bb545",
+        "ef57e50ffdd71f4f",
+        "905ef77b4ed00857",
+        "702c5e6ac6c13359",
+        "2a88ef53c772256e",
+        "d6d17fab4157b0b4",
+        "850fe5e2cc176e3c",
+        "b737d4fa8debb7a4",
+        "e3c83c5c1910528c",
+        "f605a7fc611ab48d",
+        "332945795a2fe6ee",
+        "13f0252479b4efcf",
+        "75611fff8b3fbba0",
+        "9acc2d963dbcd263",
+        "77e4d01bee75c7b4",
+        "3393d5ae7e7fbd21",
+        "6ece18c11c5488c9",
+        "bdd0cf6e1f582fe9",
+        "4ca21e028acfd7ab",
+        "84d95e012ca7b1b7",
+        "c8218c003d34184d"
+      ]
+    },
+    "templates/ai_assistant.html": {
+      "mtimeMs": 1796112765496.821,
+      "size": 10710,
+      "chunkIds": [
+        "7289248818f91894",
+        "dc52781dad92b071",
+        "cc7cb128de3e1bd7"
+      ]
+    },
+    "templates/index.html": {
+      "mtimeMs": 1796118214121.145,
+      "size": 1323562,
+      "chunkIds": []
+    },
+    "templates/login.html": {
+      "mtimeMs": 1796108205954.1338,
+      "size": 54005,
+      "chunkIds": [
+        "a33518166b079ec7",
+        "09b119b6a7e8c285",
+        "605cc02f4ed187ff",
+        "1f9c22690da83031",
+        "0aa1a4608382062a",
+        "45ed2611eae6b751",
+        "3009dc7e614bc4bd",
+        "aa36ceee931ca03f",
+        "39cd07587a63f1e2",
+        "8ddeffb62791b52f",
+        "a25c427cc1b2f635",
+        "96441d7aca0a0920",
+        "8a3d93337d4e42f7",
+        "5a5dfcd5e05c7c27",
+        "1b534e1e511cde25",
+        "25acf30d6db2d7ab",
+        "a2f8c3e7e9fd900c",
+        "488dfc1458d69bcc",
+        "32636ec4aa4944fd",
+        "3c61837cfb80c3fe",
+        "3ecef8595488285e",
+        "162458bda1a130e0",
+        "1704bcf996bdca7e",
+        "196fbd54684d2da0",
+        "33106f2795ffaf4f",
+        "c523ec4cd17df8a5",
+        "5fd104ee575b8e8e",
+        "f3aa054cf0c056cd",
+        "d82332ab593e2fe9",
+        "e33bc484a3bad3b6",
+        "4813e7ca12a97b60",
+        "93370c09ee6f53ce",
+        "7206cc611d6e3c8f",
+        "1f46aabbae27630c",
+        "cac3cf861c606111",
+        "4f490ffd60883f68",
+        "6a649800905f4261",
+        "b36acf4ed4fb9aaf",
+        "82faadc0193678bb",
+        "d29bb841ab64f788",
+        "cd16831e71dc155d",
+        "e7d694a718e92642",
+        "0a44a97289047da2",
+        "dd7f8c63c56019ca",
+        "5c412ffada3d7429",
+        "42acc9aaa2cb608a",
+        "37aa044092bf808b",
+        "47444eb3d704c03e",
+        "07628b90d40875b5",
+        "44e17ab83d3648eb",
+        "264e6a3a6ce27c47",
+        "3f9c37a3534e91b0",
+        "6afca7cbad0ca58a",
+        "0cc2a8377bebc500",
+        "9b07436f361b1bd0",
+        "98a22bd290272f8a",
+        "10cb4aef9aa2ef17",
+        "a11269ddbfdfe30d",
+        "355f18543e21f22d",
+        "f40c9e1820437ab7",
+        "1d2cef67d41c3200",
+        "49be5ddbe68e3d1e",
+        "32f81cfef29ed6e2",
+        "625ed831b33890ac",
+        "2f7a786fc36854bd",
+        "177693d220df2d86",
+        "221372f152572ed6",
+        "a72e3139a9ab11a0",
+        "5039ec784b169ba2",
+        "c7f54abb71f74866",
+        "70b5f4d4b6d623e0",
+        "18e47100e1a99f5e",
+        "fa848e3689f46f10",
+        "d9ceb24469f0836c",
+        "1ea4cf434d139d0f",
+        "d2fa5a5d123bdcf5",
+        "5308eb61fb3420ed",
+        "b39bd51268d6f4f9",
+        "08b4d3b9d62e84b9",
+        "8a05d062afeecf1e",
+        "42836127c00bd9e1",
+        "6d84893bce9165a8",
+        "375a961deb65a88b",
+        "0f5dc8ecc78e5809",
+        "5f2ff229beb90e82",
+        "e6f25c95824c953e",
+        "6df68f9c62e4d5df",
+        "a4466999401609ea",
+        "bd3fb7ce331ed6dd",
+        "57c2efc7ed1c414a",
+        "2ee726eb9e4cfad8",
+        "1a01904dc45606dd",
+        "2324c05fa95ec48a",
+        "c83c5e9d35b286ab",
+        "9cf7c50c73ea47af",
+        "4a795c5c4270d06d",
+        "5beffeb66bfaff04",
+        "e3a2d163b8310aa9",
+        "c79a977d4628fca8",
+        "bc98e05208a7b197",
+        "d858eb0636adcff3",
+        "f17b8eed10d12ea7",
+        "b92bbb740ca415d0",
+        "de092d69b65c4f82",
+        "55f066815b62c78a",
+        "ce46aa4b455a9f0e",
+        "fa7408c9e1876ce6",
+        "4b4e12e13c3288e0",
+        "2342d946c1d9e28f",
+        "1682417950fc75d1",
+        "a55c072958488e87",
+        "0deb2ffc25bb7427",
+        "cf9cc7d26f70e591",
+        "1fa20db185f26e23",
+        "05276c927cd812f5",
+        "2a45084ea6e7413b",
+        "7c02eed33fd683ca",
+        "52dcb1f7a34a2cbe"
+      ]
+    },
+    "templates/news.html": {
+      "mtimeMs": 1794460749008.205,
+      "size": 352469,
+      "chunkIds": [
+        "d1ca23262f877244",
+        "f3aaf62beee01543",
+        "fc838852f0098347",
+        "03c859bade7104a5",
+        "51105ebac0417db1",
+        "aa5d667823c8096d",
+        "d9d1d063ec56ed5e",
+        "0af25fa2eb852ab8",
+        "7ad404cd41d7bd8c",
+        "b61b7d3e43cc541a",
+        "acdbc3782aa66e8c",
+        "530f8f8c9f35ddac",
+        "953717b802baad8f",
+        "b8726519f02cb20f",
+        "feb0129a251ac3d4",
+        "09e53e392e0e79bb",
+        "2492e4593570c649",
+        "6fcaa4071870fad6",
+        "c25b3032b59479d6",
+        "d7d49d167fda8e37",
+        "36c599cc471922c3",
+        "9493e29cc34af1db",
+        "fe8206712416086b",
+        "3c821db1a35ab503",
+        "5e0d08ce38a89267",
+        "d2ea0836fec37d64",
+        "9850bc9c096b252d",
+        "52789aa1ef214cc6",
+        "2b8ef9133f6dc2bd",
+        "6c535ff2ec493023",
+        "7370d1014e4a5d2d",
+        "afd25579dd382ce2",
+        "e26a2e04b63b18c3",
+        "d449b8f454add2e3",
+        "abacbef172f9abad",
+        "56f0214743c123c0",
+        "d88bae6af1d47855",
+        "f982e7a74944773a",
+        "afcf263f537a4758",
+        "050ffb6d821f3f48",
+        "ad8544f9ac66ab45",
+        "d0552cb8fc57a6ea",
+        "44716f98a3c8579f",
+        "b9ef7829b7955f58",
+        "1dc67cbd6af283c2",
+        "9094abfc0597357f",
+        "f682ec281dbb2b4e",
+        "2cbb9a3f843f272c",
+        "5ea8a6c140762e9f",
+        "016be42251caa8a8",
+        "480dd6fa217936d5",
+        "a98fb028e592feac",
+        "799343f2c6921d0d",
+        "183e1640e58a3268",
+        "0d774a84b2e47b17",
+        "c6668a8b0f3ee6e7",
+        "dbcdc8e62235de8a",
+        "0877db01b9e90ef8",
+        "2144ff07a148b9e1",
+        "6ef0d99ccf0363a2",
+        "5c2689001065c727",
+        "0ea23597c62dba37",
+        "eb883b812d08f2b5",
+        "0a1edceea80aa6ba",
+        "7cdd0218e972c6d2",
+        "fee960f16fc0f4fc",
+        "7a7e2c414059ea99",
+        "b01ec4469bfeeb8f",
+        "33d9f3425cd5266c",
+        "20113465c1f74cd2",
+        "d7934dee37dcaa88",
+        "228846ce8c319893",
+        "7469a21babd28088",
+        "6de65b1f9f49b1bd",
+        "ff73e6d309f6cdb8",
+        "97f3df4da0b39144",
+        "4f219f7feb09d692",
+        "1792e52daa292b37",
+        "4f690cb19f8a445c",
+        "164a9fcf4ab7998c",
+        "0909cb5c1189d151",
+        "7dbf0bce45f079f6",
+        "5ba770d532cc8f2e",
+        "a87c7edd02c80957",
+        "07b7b3e4891c3b27",
+        "6f15339a8fa017c5",
+        "83f7802de48660c8",
+        "b6109888d3fa9338",
+        "976eb27a82eaf696",
+        "1252dceb1b7ac18f",
+        "f0a9370a164941c5",
+        "a9c7ece82c4e779b",
+        "6e194a2dcafbc156",
+        "6a538cab24561f50",
+        "a6dfbb5ebed7e3a5",
+        "22b6784950185fc6",
+        "32e2acf737ee7d41",
+        "692a9b8c221cf89d",
+        "1c3137307ec0207d",
+        "185d95eb619d081f",
+        "90aa918e398cc6fb",
+        "4083f8d83b492ffa",
+        "eab0a10bd484d0cc",
+        "62edfe983972dad4",
+        "af075463c51590ea",
+        "140ae86639999bc7",
+        "92e039b51e3ab556",
+        "8535171e06c8c41d",
+        "37df37a3ff902df7",
+        "510d18b6d831cc17",
+        "0eafbfaed83b474f",
+        "42eb37d256e131f4",
+        "f76b120a243469fd",
+        "7675491905c9f59c",
+        "2477b45faeeb27dc",
+        "8dd4ca59a746fb5e",
+        "bebac7cccefa1414",
+        "5a9a58fcadc64be0",
+        "62bc283438557069",
+        "49cf1dc224afa9ac",
+        "28ede912a84db36c",
+        "80b771beac4a77ad",
+        "d3095680104b861a",
+        "c510b5a2d7fcee91",
+        "94a9ee15618e9e99",
+        "1b418db6582cc993",
+        "8740ee55520ff25b",
+        "ae7fd6fa11bf07b5",
+        "931e8b78696a1b37",
+        "319dc76ffdbef08c",
+        "fc0f4d98a4627117",
+        "628c6d1eb0673b41",
+        "2760f827cdc4f6a4",
+        "d02ab6330cafb9cc",
+        "643ab370ef4809f1",
+        "3883176e78e0dbd5",
+        "f2a8508cc8350a55",
+        "0fceeedd478f9cf2",
+        "2971d0149501fa01",
+        "3fd5ed8f71c87c9e",
+        "c6a7705dca0e4ee2",
+        "94d76cb9cd134afd",
+        "3d6f4768cb8c44ee",
+        "756bb95817fa9fb8",
+        "8858454f52f893a4",
+        "c3d5dad11a2ccb37",
+        "77d5af6cc2095429",
+        "48ac3de28ad4aa4d",
+        "690bd5a7ca472082",
+        "7fa581a1f1004316",
+        "7d4341953f18c350",
+        "d7cae11ef672c05f",
+        "977236640a9b0e12",
+        "93ef0e35e627b834",
+        "896cc5bdbafddc3f",
+        "a73dab743e4840ef",
+        "15ae759408665241",
+        "9dcaf5d253f0a3e8",
+        "4241d067d17bdb93",
+        "b6cab073e4a2727d",
+        "79e8f05b43d55a38",
+        "174f2b031d6579e1",
+        "b7de9309a9d7b100",
+        "4ad92894063e7b58",
+        "600bedf05e1fe241",
+        "4628a7952580faa9",
+        "2035435cdec7ecc5",
+        "c322bdd7a94e3959",
+        "9d91baba3bb5cdfa",
+        "f7686a8e4249d09e",
+        "f5944b61e6756ba9",
+        "c21420a9a3675e43",
+        "e97e1a3d40cc520f",
+        "598da91a0104f026",
+        "c70c3351659b723b",
+        "6e0c60d5b448fa35",
+        "fc1a951a711f2241",
+        "f1b7ed9e875941e4",
+        "8c206a544fc1a821",
+        "09f0c62c398f5d21",
+        "b10cbbf95e089235",
+        "8e423479030322ab",
+        "2e4e883118376473",
+        "274242548b5e7acc",
+        "806698e7a06e19c7",
+        "0e6f4dd870ec778d",
+        "bc98564b668fa247",
+        "1f90cec73c636e92",
+        "59d3bb93cb7b2ca4",
+        "3d73c8df9cb988db",
+        "7f54bc16bfb7e85e",
+        "f0fd6309fa97786d",
+        "d49b0d86954e410c",
+        "9166d5865ed0c5c7",
+        "2757743363c12382",
+        "679f7908bc1f851e",
+        "5204d28679c1bfb3",
+        "a4cff05b37a50c9b",
+        "6a908baa9a2f014d",
+        "c64e72e53454cb04",
+        "2dfe48f08b155dc8",
+        "5c06d17f103ef840",
+        "29a6c4f001d09c51",
+        "71a28532a93ed956",
+        "b98469854a2b222e",
+        "9486e138f2ad8d47",
+        "15bcdd4ac34e2361",
+        "04c0f08556b79bcf",
+        "0897c5a7a43b80be",
+        "faa955acfb77d790",
+        "91feed4a24392c61",
+        "166d35ce0aef91fb",
+        "6533941cc2b74f79",
+        "655c3bb68c1e5655",
+        "47ab55f2e780b4c2",
+        "01ae8f085b5afa0b",
+        "e2e44b444503488b",
+        "9bea4b30c430d9fb",
+        "3ef9eff22a7437ba",
+        "f52f4af14c85bd0a",
+        "1e271d6ee8823dee",
+        "84489dcc06e2e014",
+        "d980df87f2d5c9e2",
+        "6bc2b862c1c6f50b",
+        "d2fd431d03838ebe",
+        "52ed9c85857ef234",
+        "a3664925bfe69660",
+        "210fd0b4819a182c",
+        "b4179ee9787d8347",
+        "3a10739e761ed2f7",
+        "3d9e297b386db6e6",
+        "b553a7ef808e0894",
+        "8dc2cbda5cce8965",
+        "0e2adf86ccbb8ce0",
+        "5284f0b38f2fd383",
+        "59a75f64999c1701",
+        "9e3732a6cc463f1f",
+        "5af03ebceae6bdc6",
+        "d55b6ddcaa4e1c17",
+        "e38fe1fda9f61ba6",
+        "6ab95c37e7b841f2",
+        "7af14e552bb767f6",
+        "05a6003b4e225e4e",
+        "6484af219f68739f",
+        "7aa4573008fe43ed",
+        "09f9f634d82d8de2",
+        "674da246ac56a29c",
+        "180619203af178c8",
+        "9267343b177eaece",
+        "99f5a917d10edf6f",
+        "5135de5bb068fbac",
+        "a8f1487108ffb2fd",
+        "93264a0f8c1a02f7",
+        "8dae0e7f14775df8",
+        "62204c9f92aa066e",
+        "b3a3e0e48b4d4ad5",
+        "caade63b93c38eea",
+        "5b87426acac4c651",
+        "6524e0fc03f259b5",
+        "be2615cfab46c6a9",
+        "ba00376d54cadbf5",
+        "28cf5e6e69a80872",
+        "3cb3dada4fd84c01",
+        "c2700d3c411f0429",
+        "780d9281c9543a22",
+        "483d900422e3fb95",
+        "06499eb255413a32",
+        "51219af171850c7a",
+        "897e4d2deb7ccf6e",
+        "2afc534b80aee0b9",
+        "de366e5962703a8d",
+        "92fd94dcce8481d0",
+        "91c67f360f31ebe9",
+        "6530039c1c8d8ea0",
+        "be4dff95897803bf",
+        "0145f6bdafb9e290",
+        "cc1794e336b63538",
+        "957b5d300e2ca330",
+        "f5744de20249a825",
+        "743b4bc0270e2323",
+        "f9d8b67993e5ed81",
+        "7eda5c81f6db1ab4",
+        "4eb3ae95dc77f576",
+        "1ebaf96fd5ad702b",
+        "73fe8f3ddf4f510e",
+        "a3e7301424faa08d",
+        "8fecc67fb6aa422f",
+        "bc053aff73c3b6ac",
+        "eb6390f0a664765e",
+        "a5e04b61e7699ae0",
+        "43cc41a734a80c34",
+        "d6150c0703794132",
+        "399ba48ef7bfecb1",
+        "60d35dea936fea0f",
+        "8f2f036dc2a1044e",
+        "0b14d6a4082d5006",
+        "9507ab0073bef4a6",
+        "1814abc9b484027b",
+        "47873bcf985d0959",
+        "413bbb9b28e854c7",
+        "32cc3283bef7a301",
+        "76afc14777d6b80c",
+        "e6c14501378f4a27",
+        "85e665c664ee1f34",
+        "4d79fb8978dee7ff",
+        "d025bd9528975399",
+        "3f4ce2598918b6f4",
+        "16b44378bd19af61",
+        "8d7203db3b227184",
+        "56f45dadd7e39bc4",
+        "7efaa2daf2054fba",
+        "b9a1fab67dbc1f2b",
+        "b377bc50aeea12db",
+        "e1a40b71378cfbe0",
+        "f4aa8b2e91845453",
+        "3a6cddb7e33c2e28",
+        "a90b9f1d8c09e878",
+        "360fe2c5e8dbb484",
+        "4b74d393811fac65",
+        "9f1a6e54316ba4bb",
+        "4af63a8302c74b1e",
+        "14aed574f199e48c",
+        "9e9c4ee0babbdd5a",
+        "3609c786ae8ee255",
+        "ed9afb09d013bc2d",
+        "4191fb771adcee53",
+        "408911827379c78d",
+        "f4b45af5ad0caec8",
+        "33391c972b0e6ee4",
+        "d0743f213b22a770",
+        "3a7204b489dbc209",
+        "89d7d615bbd5a197",
+        "a199da53c72a06c7",
+        "1864c19f6935df23",
+        "0ad0f883c6fb4880",
+        "46a460916f161e93",
+        "a62ba08a02f13154",
+        "60e08eb31d657490",
+        "3991c3b8de4089ce",
+        "5ad0357c76160b1f",
+        "8a25f43c4ab03b87",
+        "033107c184c63da1",
+        "989aaecc961aee77",
+        "a39d4b21accf6cdb",
+        "8ccd63de6218f762",
+        "44d528d7a20ad56a",
+        "a802892fc7aec138",
+        "669389e4440186e7",
+        "b8d5ba8b9acb361f",
+        "b8c588f3add5a3af",
+        "1f85a60208c8b4a2",
+        "0cacd482edcdde4a",
+        "f4c5b8b44ef1d16e",
+        "e3c4e1e604b0e3a5",
+        "16ca2897b4539d37",
+        "67a714f5a29e9f3e",
+        "ccd1fff06182ff35",
+        "bad44ef6fa1e89e3",
+        "cf8bb12034536f87",
+        "e03649c1278ca43c"
+      ]
+    },
+    "templates/portfolio_report.html": {
+      "mtimeMs": 1791352380044.797,
+      "size": 6012,
+      "chunkIds": [
+        "36677aaccbb27794",
+        "538af415ed2f21eb",
+        "9071cd7b37815b92",
+        "040a50f4a84abb52",
+        "bb63fe91d0651a64",
+        "240ce96bbaefc2ab",
+        "42c814eccfdbb2d0",
+        "2b2195b17beb3aa7",
+        "bdee7c7ce16b94ad",
+        "8156d61544c16f39",
+        "2a632e176417d7b7",
+        "a74ef341eb93341f",
+        "1c15223fb432db77",
+        "dbec89ec8a5aae4d",
+        "fa418db3ec55417b",
+        "a673c829f567a075",
+        "7d4877401296979b",
+        "683671b8f2e94721",
+        "ad96b587cab7f1c6",
+        "a80f9cce8c04f9ad"
+      ]
+    },
+    "templates/verifier.html": {
+      "mtimeMs": 1793426079547.3943,
+      "size": 124674,
+      "chunkIds": [
+        "ca9ffe385259cc98",
+        "8a4a166a4acad9d5",
+        "04c1593dfce9d9bc",
+        "babbe7be05cadd4c",
+        "0e4d099ca527d39b",
+        "e8fe607c62d03f66",
+        "d13da19e2cb86368",
+        "59ef36e89b72dd4d",
+        "890040b719f23a2f",
+        "aa5372617b3e653f",
+        "8eb201f2649b2e33",
+        "db6c9dedf2939509",
+        "73d5c932de791fb9",
+        "f08f95ff5655ab8e",
+        "f4cde236b24ebcf6",
+        "a4776a94286e507d",
+        "fcc842411817e639",
+        "55b1bf8d467a57d0",
+        "e4ce37cc684b3da3",
+        "4de8860385998924",
+        "e8b0e886f1b732cd",
+        "7965f820b842eec2",
+        "b0612112cdd6ec9e",
+        "b93b461430af1c52",
+        "78ec98ae0fcb8ace",
+        "29a17f9f27e7c9e6",
+        "9e8cabd08599df49",
+        "4450fe4d0341d552",
+        "78b78117333ba7be",
+        "d8d19b3db3a02f2e",
+        "34b697c3a7528f82",
+        "ea942ced9696a6ae",
+        "a1dcc002b1b8e342",
+        "53d057113bd52747",
+        "9bd6b4e51d137e18",
+        "76aa69406871b1fc",
+        "87e87935c0493f68",
+        "f97fe202724adae2",
+        "edb51c095617a371",
+        "5c44a6b31dd0724f",
+        "2aa08e3321858719",
+        "949fcee6d0fb9e00",
+        "61ec506022d502f8",
+        "7a6e40dd25096078",
+        "6e506d93c7c818e6",
+        "2e0cff522bc72749",
+        "e9e9fef11824be66",
+        "67aca18952a5c5ac",
+        "ab261e82d01318cb",
+        "810760f0e2780063",
+        "72bbaa8a52ce437b",
+        "a610b6d804e81f86",
+        "0d81c9481e6192ac",
+        "9003784852d50daf",
+        "a64264b845366c2f",
+        "dd43fd818594f481",
+        "cce9d1e1a249afe9",
+        "7b8e439011e11762",
+        "4fcac5c0136db53c",
+        "8f09421797122818",
+        "a3da40aaee6ae913",
+        "c6dee0670742bf6a",
+        "e9add834c802781f",
+        "49aa60f5f8d08662",
+        "767685f4effc8980",
+        "3b911d8b9ed76bb1",
+        "5c77f8b0440834e5",
+        "706e3947fb70df1e",
+        "d5264b80478f1690",
+        "f3d6ec25935df878",
+        "fafe1546eb46af55",
+        "c33c100a39237a0e",
+        "aff53788326278fd",
+        "bf718c15775bf3a0",
+        "d358509a69517313",
+        "afc68acf81b07954",
+        "8d7e2f0faa8a72d6",
+        "d2bf2b2d663a956a",
+        "13a69f087ca6b8a3",
+        "0787905de5c2247f",
+        "0818bcd179eafbf0",
+        "b416d862c48c2a26",
+        "8729530023e4410f",
+        "a89bd62bcfe8f64d",
+        "80af8ff45dd33a8e",
+        "b652ce0cc3fd06c4",
+        "5a83642557803366",
+        "0d97eb1cc8f31acf",
+        "94f9a6b3cea67b4f",
+        "50b23be120a33e4d",
+        "b06b7aa4664f1881",
+        "87be9d2dc9cbb044",
+        "39e03fdc95523d22",
+        "36fcc3e0bb90992e",
+        "f9c6fa3a454d25b7",
+        "916def99ebd7e1eb",
+        "9246c2802c78f3ab",
+        "c7b833a583515fbf",
+        "f55360fc4eb74eb5",
+        "c878785a2b78e0c1"
+      ]
+    },
+    "temp_script_0.js": {
+      "mtimeMs": 1795848039384.257,
+      "size": 356,
+      "chunkIds": [
+        "93897f3185417618",
+        "3dac8c73d4427327"
+      ]
+    },
+    "temp_script_1.js": {
+      "mtimeMs": 1795848039548.5288,
+      "size": 54,
+      "chunkIds": []
+    },
+    "temp_script_2.js": {
+      "mtimeMs": 1795848039651.0918,
+      "size": 58,
+      "chunkIds": []
+    },
+    "temp_script_3.js": {
+      "mtimeMs": 1795848039754.6362,
+      "size": 62,
+      "chunkIds": []
+    },
+    "temp_script_4.js": {
+      "mtimeMs": 1795848039869.1892,
+      "size": 739373,
+      "chunkIds": []
+    },
+    "temp_script_5.js": {
+      "mtimeMs": 1796193156458.7432,
+      "size": 88957,
+      "chunkIds": [
+        "541a7e31507ca865",
+        "b41601bbd6dc0ea8",
+        "307db42b75e3796a",
+        "6e9a77bcb4b8d663",
+        "50b165971ee28ad1",
+        "02eac8d3922e5737",
+        "18ad7f5a5a1daa33",
+        "b29a3105c737160b",
+        "7f0e08c880b8fb34",
+        "543fe41443c9ceae",
+        "3541c830480cfe3b",
+        "fef6079208c74f79",
+        "f36ffa46961eecdf",
+        "b56d9197b6ca1792",
+        "accd4473307b468f",
+        "afe1a5f3fa4375ba",
+        "4b3851c3bd5a325d",
+        "6e0d8de0a000915e",
+        "5f490a934df7ec28",
+        "5a042f3e5d1e5bc2",
+        "7fec44925dec5147",
+        "42eef9ddbb76770d",
+        "2c3ca3ed3b3e21ec",
+        "7a9e5986afb207b0",
+        "99fcb153b5813e22",
+        "c1a7ca2fc9dcff55",
+        "38bb1860c2d57d42",
+        "52c7dd87105c9c2b",
+        "4df31c07358462bc",
+        "81bcfdfea3a12bae",
+        "928aa293ad36cc51",
+        "ae43384e147f38cb",
+        "f992059c432d8abb",
+        "ef1811e75f17c0f5",
+        "953aa1de255dc432",
+        "4d0c96de4c931878",
+        "940a64215d624c18",
+        "3e94122c59997f64",
+        "3815eaedcfdad3a6",
+        "6f3442eb6c6f6dea",
+        "f2f0a7dea45ff56b",
+        "2e174ae9a13392f8",
+        "5984c78c69e14542",
+        "ee0f7872dbd86b77",
+        "4102cf08d8713624",
+        "3c04baeab4d4c03f",
+        "673e3b4d9298c364",
+        "f7dd7e79afc84326",
+        "c04c63a475047e40",
+        "1fb9207a9350b8ed",
+        "5074001542dc91ad"
+      ]
+    },
+    "tests/mftool_tests.py": {
+      "mtimeMs": 1790415117360.188,
+      "size": 5707,
+      "chunkIds": [
+        "34e536eb241771da",
+        "45738639e6931fd8",
+        "3f8d29fba134755a",
+        "f1e8247ecf67b413",
+        "7b14d1d7148d77a9",
+        "9a4ca898dfdb09b3",
+        "fbb3f79c403ec897",
+        "123c9c0dac2db363",
+        "ce8ed63ee663c079",
+        "c4c5c19c14d2265f",
+        "5709334c2257971c",
+        "919b6a3560a954d0",
+        "a49940b8142761d7",
+        "98f4c89876d01d06"
+      ]
+    },
+    "tests/test_ai_assistant.py": {
+      "mtimeMs": 1796109782546.078,
+      "size": 3071,
+      "chunkIds": [
+        "6feddfe86fe6d018",
+        "c6a419ae05251088"
+      ]
+    },
+    "tests/test_bulk_quotes.py": {
+      "mtimeMs": 1790415117372.4312,
+      "size": 5832,
+      "chunkIds": [
+        "d6865ee1f970577d",
+        "124a97bd3fa3b6c1",
+        "a142da66b708fe10",
+        "8a06c14e6d8f5029",
+        "212f7e43a57b7060"
+      ]
+    },
+    "tests/test_caching.py": {
+      "mtimeMs": 1790415117386.858,
+      "size": 6104,
+      "chunkIds": [
+        "14ce8227f1d40877",
+        "248eeef4a45fb626",
+        "e4007cd21d05cf74",
+        "e8582dd32b1df83e"
+      ]
+    },
+    "tests/test_search.py": {
+      "mtimeMs": 1790415117394.6611,
+      "size": 7468,
+      "chunkIds": [
+        "4ee6d487a36f5009",
+        "109c9ccf16b2dfe7",
+        "9b8d6f4ec00af612",
+        "a0abe64458da416d",
+        "ec675419493c44e2",
+        "caf23f5ac6f16d34",
+        "680ccde1825add11"
+      ]
+    },
+    "test_api.py": {
+      "mtimeMs": 1791173664852.5557,
+      "size": 456,
+      "chunkIds": [
+        "99efc2eaf4795c34"
+      ]
+    },
+    "test_app.py": {
+      "mtimeMs": 1794465275827.3513,
+      "size": 166,
+      "chunkIds": [
+        "a209c0f547a38f2a"
+      ]
+    },
+    "test_cohere.py": {
+      "mtimeMs": 1791872354531.7192,
+      "size": 663,
+      "chunkIds": [
+        "098d4d8c846e2c78"
+      ]
+    },
+    "test_common_dates.py": {
+      "mtimeMs": 1790592098984.6235,
+      "size": 830,
+      "chunkIds": [
+        "9895a88f60f3df47"
+      ]
+    },
+    "test_dates.py": {
+      "mtimeMs": 1790592246401.2083,
+      "size": 664,
+      "chunkIds": [
+        "035efb42c65fd6dc"
+      ]
+    },
+    "test_gevent_websocket.py": {
+      "mtimeMs": 1794545551554.041,
+      "size": 108,
+      "chunkIds": [
+        "2fea4d48ab349abd"
+      ]
+    },
+    "test_mfapi.py": {
+      "mtimeMs": 1790592069390.7483,
+      "size": 334,
+      "chunkIds": [
+        "b92d706fabf98ec2"
+      ]
+    },
+    "tsconfig.json": {
+      "mtimeMs": 1792556884540.6624,
+      "size": 580,
+      "chunkIds": [
+        "8b61e1a2733d1a68",
+        "e789c3c891662eaa"
+      ]
+    },
+    "update_active_funds.py": {
+      "mtimeMs": 1790597186517.3005,
+      "size": 1641,
+      "chunkIds": [
+        "02439cae4b2d741a",
+        "8d56a0500cc7d981"
+      ]
+    },
+    "_test_import.py": {
+      "mtimeMs": 1795848048067.7754,
+      "size": 43,
+      "chunkIds": [
+        "b108ad1ee784cfc3"
+      ]
+    }
+  },
+  "createdAt": 1796193186280
+}

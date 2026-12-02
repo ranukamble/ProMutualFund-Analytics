@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "createdAt": "2026-12-01T10:30:36.024Z",
+    "updatedAt": "2026-12-01T10:30:36.024Z"
+  },
+  "summary": {
+    "totalActions": 1,
+    "totalTokens": 92,
+    "successCount": 0
+  },
+  "models": {
+    "ollama run qwen2.5-coder:7b": {
+      "tokensUsed": 92,
+      "actions": 1,
+      "successCount": 0
+    }
+  },
+  "actionsByType": {
+    "chat": {
+      "count": 1,
+      "successCount": 0
+    }
+  },
+  "recentActions": [
+    {
+      "type": "chat",
+      "model": "ollama run qwen2.5-coder:7b",
+      "inputTokens": 92,
+      "outputTokens": 0,
+      "duration": 0.016,
+      "status": "error",
+      "id": "action-1796121036024",
+      "timestamp": "2026-12-01T10:30:36.024Z"
+    }
+  ]
+}
