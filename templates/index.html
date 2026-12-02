@@ -87,7 +87,7 @@
       transform: translateY(-1px);
     }
 
-    :root {
+    :root:not([data-theme="light"]) {
       --bg-page: #0F172A;
       --bg-panel: #0D1524;
       --bg-card: rgba(13, 23, 42, 0.75);
@@ -6132,7 +6132,7 @@
 
     /* ── 2025 TERMINAL REFINEMENT ─────────────────────────────────────── */
     /* Consolidated visual layer: calmer surfaces, clearer hierarchy, durable contrast. */
-    :root {
+    :root:not([data-theme="light"]) {
       --bg-page: #07111f;
       --bg-panel: #0a1627;
       --bg-card: rgba(15, 30, 50, 0.82);
@@ -6301,6 +6301,16 @@
 
     [data-theme="light"] .sidebar {
       background: rgba(248, 250, 252, 0.92);
+    }
+
+    [data-theme="light"] .search-input,
+    [data-theme="light"] .category-select,
+    [data-theme="light"] #pgFilterCategory,
+    [data-theme="light"] #pgFilterAMC,
+    [data-theme="light"] .pg-select {
+      background-color: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.16) !important;
+      color: var(--text-main) !important;
     }
 
     [data-theme="light"] .hero-card,
@@ -20666,7 +20676,8 @@
       const newTheme = currentTheme === 'light' ? 'dark' : 'light';
       html.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
-      document.getElementById('themeToggleBtn').textContent = newTheme === 'light' ? '☀�' : '🌙';
+      const themeButton = document.getElementById('themeToggleBtn');
+      if (themeButton) themeButton.textContent = newTheme === 'light' ? '\u2600' : '\u263E';
 
       // Fix Chart.js tooltip background and grid lines
       if (typeof Chart !== 'undefined') {
@@ -20702,9 +20713,9 @@
       const savedTheme = localStorage.getItem('theme') || 'dark';
       if (savedTheme === 'light') {
         document.documentElement.setAttribute('data-theme', 'light');
-        const btn = document.getElementById('themeToggleBtn');
-        if (btn) btn.textContent = '☀�';
       }
+      const themeButton = document.getElementById('themeToggleBtn');
+      if (themeButton) themeButton.textContent = savedTheme === 'light' ? '\u2600' : '\u263E';
     });
     // ╔�����������������������������������������������╗
     // ║     AI PORTFOLIO INTERVIEWER — ARIA           ║
